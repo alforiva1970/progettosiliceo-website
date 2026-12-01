@@ -199,6 +199,16 @@
     color:var(--danger);font-size:13px;line-height:1.4;
   }
   .form-error.show{display:block}
+  .load-existing{
+    display:grid;grid-template-columns:1fr;gap:6px;
+    border:1px solid var(--line);background:var(--paper-2);padding:12px;margin:0 0 18px;
+  }
+  .load-existing label{font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  .load-existing select{
+    width:100%;border:1px solid var(--line-strong);border-radius:var(--r);background:#fff;
+    padding:9px 10px;font-size:13.5px;
+  }
+  .load-existing p{margin:0;font-size:11.5px;color:var(--muted);line-height:1.4}
   .chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 20px}
   .chip{
     border:1px solid var(--line);background:var(--surface);border-radius:99px;
@@ -683,6 +693,8 @@
     techPrompt:"", techAudio:"", notes:""
   };
 
+  let loadedSlug = "";
+
   const optionalLabels = [
     ["authorPhoto","foto autore"],["coverPhoto","copertina"],["duration","durata"],
     ["genre","genere"],["publicationDate","data pubblicazione"],["channel","canale"],
@@ -706,6 +718,8 @@
     techPrompt:"",
     techAudio:""
   };
+
+  const existingSheets = /* EXISTING_SHEETS */ {};
 
   function empty(value){
     return value === null || value === undefined || String(value).trim() === "";
@@ -888,6 +902,23 @@
     });
 
     updateStatus();
+  }
+
+  function hasContent(){
+    return fields.some(k => !["language","video","aiUsed"].includes(k) && !empty(state[k]));
+  }
+
+  function resetState(){
+    fields.forEach(k => {
+      state[k] = (k === "language") ? "Italiano" : (k === "video" ? "No" : (k === "aiUsed" ? true : ""));
+    });
+    state.aiUsed = true;
+    loadedSlug = "";
+    const select = $("#loadExisting");
+    if(select) select.value = "";
+    syncForm();
+    render();
+    saveDraft();
   }
 
   function syncForm(){
@@ -1136,6 +1167,43 @@
   function init(){
     mountSheets();
 
+    // schede esistenti: precompila i dati già inviati
+    const loadSelect = $("#loadExisting");
+    if(loadSelect){
+      Object.entries(existingSheets)
+        .sort((a,b) => String(a[1].autore).localeCompare(String(b[1].autore), "it"))
+        .forEach(([slug, record]) => {
+          const option = document.createElement("option");
+          option.value = slug;
+          option.textContent = `${record.autore} — ${record.titolo}`;
+          loadSelect.appendChild(option);
+        });
+      loadSelect.addEventListener("change", () => {
+        const slug = loadSelect.value;
+        if(!slug){
+          if(hasContent() && !window.confirm("Azzerare i dati e tornare a una scheda vuota?")){
+            loadSelect.value = loadedSlug;
+            return;
+          }
+          resetState();
+          toastMessage("Scheda vuota.");
+          return;
+        }
+        const record = existingSheets[slug];
+        if(!record) return;
+        if(hasContent() && !window.confirm(`Caricare i dati di ${record.autore}? I campi già compilati saranno sostituiti.`)){
+          loadSelect.value = loadedSlug;
+          return;
+        }
+        setStateFromRecord(record);
+        loadedSlug = slug;
+        syncForm();
+        render();
+        saveDraft();
+        toastMessage(`Dati di ${record.autore} caricati. Completa i campi vuoti.`);
+      });
+    }
+
     // eventi input
     form.addEventListener("input", e => {
       const key = e.target.dataset.key;
@@ -1203,19 +1271,16 @@
     ["#jsonBtn","#jsonBtn2"].forEach(sel => $(sel)?.addEventListener("click", downloadJSON));
     $("#sampleBtn")?.addEventListener("click", () => {
       Object.assign(state, sample);
+      loadedSlug = "";
+      const select = $("#loadExisting");
+      if(select) select.value = "";
       syncForm();
       render();
       openEditor();
     });
     $("#resetBtn")?.addEventListener("click", () => {
       if(!window.confirm("Azzerare la scheda corrente? I dati non salvati andranno persi.")) return;
-      fields.forEach(k => {
-        state[k] = (k === "language") ? "Italiano" : (k === "video" ? "No" : (k === "aiUsed" ? true : ""));
-      });
-      state.aiUsed = true;
-      syncForm();
-      render();
-      saveDraft();
+      resetState();
       toastMessage("Scheda azzerata.");
     });
 

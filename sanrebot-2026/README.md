@@ -35,6 +35,12 @@ dei font in un colpo solo.
 
 Il modulo non dipende da `lab.css`: è una pagina autonoma con CSS e JS inline.
 
+La copia **pubblica** non contiene i dati degli autori: il selettore «Parti da una scheda
+esistente» e i record incorporati sono rimossi da `pubblica-form.sh`. Per far ritrovare a un
+autore i dati già inviati, si manda in privato il suo JSON (cartella `json-privati/` nel repo di
+lavoro) e lui lo carica con **Carica JSON**. Così non pubblichiamo nomi, biografie o testi di
+altri.
+
 ## Pubblicazione
 
 Il repository pubblica da `master` tramite GitHub Pages. Per aggiornare:
