@@ -591,6 +591,7 @@
       <div class="editor-foot-right">
         <button type="button" class="btn ghost" id="jsonBtn2">Scarica JSON</button>
         <button type="button" class="btn" id="printBtn3">Stampa / PDF</button>
+        <button type="button" class="btn primary" id="sendBtn" hidden>Invia al team</button>
         <button type="submit" class="btn primary" id="saveBtn">Salva scheda</button>
       </div>
     </footer>
@@ -714,6 +715,11 @@
   const form = $("#sheetForm");
   const toast = $("#toast");
   const STORAGE_KEY = "sanrebot-scheda-draft-v1";
+
+  // Endpoint Google Apps Script. Se resta vuoto, il pulsante "Invia al team" è nascosto.
+  // Vedi state/sanrebot/google-apps-script/README.md per il deploy.
+  const SUBMIT_ENDPOINT = "";
+  const SUBMIT_TOKEN = "";
 
   const fields = [
     "artistName","artistBio","authorPhoto","coverPhoto","title","lyrics","textAuthor","musicTool",
@@ -1165,6 +1171,40 @@
     toastMessage("JSON scaricato. Include testo e immagini.");
   }
 
+  async function sendToTeam(){
+    if(!SUBMIT_ENDPOINT){
+      toastMessage("Invio diretto non ancora attivo. Scarica il JSON e inviacelo.", true);
+      return;
+    }
+    if(!validate()) return;
+    const record = buildRecord();
+    record.submission_id = (window.crypto && crypto.randomUUID)
+      ? crypto.randomUUID()
+      : "scheda-" + Date.now();
+    record.submitted_at = new Date().toISOString();
+    record.token = SUBMIT_TOKEN;
+
+    const btn = $("#sendBtn");
+    if(btn){ btn.disabled = true; btn.textContent = "Invio…"; }
+    try{
+      // no-cors + text/plain: evita il preflight CORS di Apps Script.
+      await fetch(SUBMIT_ENDPOINT, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {"Content-Type": "text/plain;charset=utf-8"},
+        body: JSON.stringify(record)
+      });
+      toastMessage("Scheda inviata al team. Grazie!");
+      if(btn){
+        btn.textContent = "Inviata";
+        setTimeout(() => { btn.textContent = "Invia al team"; btn.disabled = false; }, 2500);
+      }
+    }catch(err){
+      toastMessage("Invio non riuscito. Scarica il JSON e inviacelo.", true);
+      if(btn){ btn.textContent = "Invia al team"; btn.disabled = false; }
+    }
+  }
+
   function printCard(){
     if(!validateConsent()) return;
     if(dialog.open) closeEditor();
@@ -1329,6 +1369,11 @@
     // stampa / json / reset / import / sample
     ["#printBtn","#printBtn2","#printBtn3"].forEach(sel => $(sel)?.addEventListener("click", printCard));
     ["#jsonBtn","#jsonBtn2"].forEach(sel => $(sel)?.addEventListener("click", downloadJSON));
+    const sendBtn = $("#sendBtn");
+    if(sendBtn){
+      sendBtn.hidden = !SUBMIT_ENDPOINT;
+      sendBtn.addEventListener("click", sendToTeam);
+    }
     $("#sampleBtn")?.addEventListener("click", () => {
       Object.assign(state, sample);
       loadedSlug = "";
