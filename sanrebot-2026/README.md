@@ -27,8 +27,13 @@ La copia di lavoro del modulo è in:
 
 `opencode-identity/state/sanrebot/schede-2026/form-scheda.html`
 
-Quando si modifica, va ricopiata qui e ripubblicata. Il modulo è autocontenuto: non dipende da
-`lab.css` o da altri file della cartella.
+Quando si modifica, va ricopiata qui e ripubblicata. La copia pubblicata usa i **font locali**
+del sito (`../fonts.css`) perché la CSP di `progettosiliceo.online` blocca Google Fonts; la copia
+sorgente può usare Google Fonts per l’apertura standalone. Lo script
+`opencode-identity/state/sanrebot/schede-2026/pubblica-form.sh` fa la copia e la trasformazione
+dei font in un colpo solo.
+
+Il modulo non dipende da `lab.css`: è una pagina autonoma con CSS e JS inline.
 
 ## Pubblicazione
 
