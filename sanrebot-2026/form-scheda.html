@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>SanRebot 2026 — Compila scheda</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,3 94,27 94,73 50,97 6,73 6,27' fill='none' stroke='%2314161a' stroke-width='6'/%3E%3Ctext x='50' y='62' text-anchor='middle' font-size='34' font-family='monospace' fill='%2314161a'%3EPS%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f4f1e9;
+    --paper-2:#ebe6da;
+    --surface:#fffdf8;
+    --ink:#14161a;
+    --muted:#646870;
+    --line:#d7d1c3;
+    --line-strong:#b9b2a2;
+    --accent:#1f5c43;
+    --accent-soft:#e4ede7;
+    --danger:#9c3b2e;
+    --shadow:0 24px 70px rgba(20,22,26,.18);
+    --sans:"IBM Plex Sans","Aptos","Helvetica Neue",sans-serif;
+    --mono:"IBM Plex Mono","JetBrains Mono",ui-monospace,monospace;
+    --serif:"Lora",Georgia,"Times New Roman",serif;
+    --r:2px;
+    --ease:cubic-bezier(.2,.7,.2,1);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.45;
+    -webkit-font-smoothing:antialiased;
+    text-wrap:pretty;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+    background-image:radial-gradient(rgba(20,22,26,.10) .6px,transparent .6px);
+    background-size:22px 22px;opacity:.38;
+  }
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{cursor:pointer}
+  a{color:var(--accent)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .mono{font-family:var(--mono)}
+  .no-print{}
+
+  /* ── Topbar ─────────────────────────────────────────────── */
+  .topbar{
+    position:sticky;top:0;z-index:20;
+    display:flex;align-items:center;justify-content:space-between;gap:20px;
+    padding:14px clamp(16px,3vw,40px);
+    border-bottom:1px solid var(--line);
+    background:rgba(244,241,233,.88);
+    backdrop-filter:blur(10px);
+  }
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .brand svg{width:26px;height:26px;flex:none}
+  .brand-word{font-family:var(--serif);font-weight:600;font-size:15px;white-space:nowrap}
+  .brand-divider{width:1px;height:18px;background:var(--line-strong);margin:0 4px}
+  .brand-sanrebot{font-family:var(--mono);font-size:11px;letter-spacing:.16em;font-weight:500;white-space:nowrap}
+  .top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:38px;padding:8px 13px;border:1px solid var(--line-strong);
+    border-radius:var(--r);background:var(--surface);color:var(--ink);
+    font-size:13px;font-weight:500;text-decoration:none;
+    transition:background .16s var(--ease),border-color .16s var(--ease),transform .16s var(--ease);
+  }
+  .btn:hover{background:var(--paper-2);border-color:var(--ink)}
+  .btn:active{transform:translateY(1px)}
+  .btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+  .btn.primary:hover{background:#2b2f37}
+  .btn.ghost{background:transparent;border-color:transparent;color:var(--muted)}
+  .btn.ghost:hover{background:var(--paper-2);color:var(--ink);border-color:var(--line)}
+  .btn.small{min-height:30px;padding:5px 9px;font-size:12px}
+  .status-chip{
+    display:inline-flex;align-items:center;gap:7px;
+    padding:5px 9px;border:1px solid var(--line-strong);border-radius:99px;
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--muted);
+    background:var(--surface);white-space:nowrap;
+  }
+  .status-chip .dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  .status-chip.warn .dot{background:#b07a32}
+  .status-chip.ready .dot{background:var(--accent)}
+  .status-chip.warn{border-color:#d9c3a1;background:#fbf4e8}
+  .status-chip.ready{border-color:#b9d3c3;background:#eff7f2}
+
+  /* ── Page ───────────────────────────────────────────────── */
+  .page{max-width:1180px;margin:0 auto;padding:clamp(24px,4vw,52px) clamp(16px,3vw,40px) 80px}
+  .intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:40px;align-items:end;margin-bottom:30px}
+  .kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+  .intro h1{font-family:var(--serif);font-weight:600;font-size:clamp(28px,4vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0;max-width:14ch}
+  .intro p{color:var(--muted);margin:0;max-width:52ch;font-size:14px}
+  .intro-actions{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap}
+  .textlink{border:0;background:none;padding:0;color:var(--accent);font-size:13px;text-decoration:underline;text-underline-offset:3px}
+  .textlink:hover{color:var(--ink)}
+  .stage-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:26px 0 14px;border-top:1px solid var(--line);padding-top:18px}
+  .stage-title{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .stage-title strong{color:var(--ink);font-weight:500}
+  .stage-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .sheet-scale{width:100%;display:flex;justify-content:center;overflow:hidden}
+  .sheet-scale .sheet{transform-origin:top center;transform:scale(var(--scale,1));box-shadow:var(--shadow)}
+  .sheet-scale{height:calc(1123px * var(--scale,1))}
+
+  /* ── Sheet / card ───────────────────────────────────────── */
+  .sheet{
+    width:210mm;min-height:297mm;background:var(--surface);color:#111;
+    font-family:var(--serif);font-size:9pt;line-height:1.38;
+    display:flex;flex-direction:column;position:relative;
+    print-color-adjust:exact;-webkit-print-color-adjust:exact;
+  }
+  .sheet-letterhead{display:flex;align-items:center;justify-content:space-between;padding:6mm 10mm}
+  .sheet-lh-left{display:flex;align-items:center;gap:4mm}
+  .sheet-lh-left svg{width:11mm;height:11mm}
+  .sheet-wordmark{font-family:var(--serif);font-size:12pt;font-weight:600;letter-spacing:.2px}
+  .sheet-sanrebot{font-family:var(--mono);font-size:12pt;font-weight:500;letter-spacing:.2em}
+  .sheet-band{height:2.5mm;background:linear-gradient(90deg,#0f1118 0%,#2a2f3f 55%,#4a5568 100%)}
+  .sheet-content{padding:5mm 10mm 7mm;display:flex;flex-direction:column;gap:3.4mm;flex:1}
+  .sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8mm}
+  .sheet-kicker{font-family:var(--mono);font-size:6.6pt;letter-spacing:.13em;text-transform:uppercase;color:#5f636a;margin:0 0 1.6mm}
+  .sheet h1{font-family:var(--serif);font-size:17pt;line-height:1.08;letter-spacing:-.01em;margin:0;font-weight:600}
+  .section-badge{font-family:var(--mono);font-size:6.4pt;letter-spacing:.1em;text-transform:uppercase;border:1px solid #111;padding:1.2mm 2.2mm;white-space:nowrap;margin-top:1mm}
+  .section-badge.is-missing{border-style:dashed;color:#7b6b55;border-color:#9d8f7a}
+  .media-row{display:grid;grid-template-columns:42mm 42mm 1fr;gap:5mm;align-items:start}
+  .media-card{margin:0;min-width:0}
+  .media-frame{
+    width:42mm;height:52mm;border:1px solid #111;background:#f3f0e8;
+    display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;
+  }
+  .media-card.cover .media-frame{height:42mm}
+  .media-frame img{width:100%;height:100%;object-fit:cover;display:none}
+  .media-frame.has-image img{display:block}
+  .media-frame.has-image .media-placeholder{display:none}
+  .media-placeholder{font-family:var(--mono);font-size:6.4pt;letter-spacing:.08em;text-transform:uppercase;color:#8b8f96;text-align:center;padding:0 3mm}
+  .media-card figcaption{font-family:var(--mono);font-size:6.1pt;letter-spacing:.1em;text-transform:uppercase;color:#6a6e75;margin-top:1.4mm}
+  .media-meta{padding-top:1mm;min-width:0}
+  .eyebrow{display:block;font-family:var(--mono);font-size:6.4pt;letter-spacing:.13em;text-transform:uppercase;color:#6a6e75;margin-bottom:1.4mm}
+  .song-title{font-family:var(--serif);font-size:15pt;line-height:1.12;font-weight:600;margin:0 0 2mm}
+  .channel{font-family:var(--mono);font-size:7.4pt;margin:0 0 1.4mm;color:#1f5c43;word-break:break-word}
+  .pubdate{font-family:var(--mono);font-size:6.8pt;color:#6a6e75;margin:0}
+  .citation{border-left:3px solid #111;padding-left:4mm;margin:1mm 0 0}
+  .citation p{font-style:italic;font-size:10.2pt;line-height:1.3;margin:0}
+  .citation cite{display:block;font-family:var(--mono);font-style:normal;font-size:6.5pt;letter-spacing:.04em;color:#6a6e75;margin-top:1.2mm}
+  .citation.is-empty{display:none}
+  .sheet h2{font-family:var(--mono);font-size:7.2pt;font-weight:500;text-transform:uppercase;letter-spacing:.12em;margin:0 0 1.8mm;padding-bottom:1.1mm;border-bottom:1px solid #b8b2a5}
+  .bio{margin:0;font-size:8.9pt;line-height:1.42}
+  .data-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4mm 5mm}
+  .data-grid > div,.credits > div,.contacts > div{min-width:0}
+  .lbl{display:block;font-family:var(--mono);font-size:6.1pt;letter-spacing:.08em;text-transform:uppercase;color:#6a6e75;margin-bottom:.35mm}
+  .val{font-size:8.4pt;line-height:1.3;word-break:break-word}
+  .is-missing{color:#7b6b55;font-style:italic}
+  .credits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2mm 5mm}
+  .tech{font-size:8.2pt;line-height:1.35;margin:0}
+  .ai-box{border:2px solid #111;padding:2.6mm 3mm;margin-top:.4mm}
+  .ai-title{font-family:var(--mono);font-size:6.8pt;font-weight:500;letter-spacing:.1em;text-transform:uppercase;margin-bottom:1.8mm}
+  .ai-line{display:flex;gap:2mm;align-items:flex-start;font-size:8.1pt;line-height:1.3;margin:1mm 0}
+  .ai-box .box{display:inline-flex;align-items:center;justify-content:center;width:3.6mm;height:3.6mm;border:1px solid #111;font-family:var(--mono);font-size:7pt;line-height:1;flex:none;margin-top:.2mm}
+  .ai-description{font-size:8.1pt;line-height:1.35;margin:1.4mm 0 0 5.6mm}
+  .contacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4mm 5mm}
+  .sheet-footer{margin-top:auto;padding-top:2mm;border-top:1px solid #d1cbbd;font-family:var(--mono);font-size:6.1pt;letter-spacing:.03em;color:#777b82;display:flex;justify-content:space-between;gap:4mm}
+
+  /* ── Modal editor ───────────────────────────────────────── */
+  dialog.editor{
+    width:min(1180px,96vw);max-width:none;max-height:94vh;padding:0;border:1px solid var(--ink);
+    border-radius:3px;background:var(--paper);box-shadow:var(--shadow);overflow:hidden;
+  }
+  dialog.editor::backdrop{background:rgba(20,22,26,.56);backdrop-filter:blur(3px)}
+  .editor-shell{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:min(92vh,920px)}
+  .editor-head{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:14px 18px;border-bottom:1px solid var(--line);background:var(--surface);
+  }
+  .editor-head-left{display:flex;align-items:center;gap:12px;min-width:0}
+  .editor-head h2{font-family:var(--serif);font-size:19px;font-weight:600;margin:0;white-space:nowrap}
+  .editor-head .status-chip{flex:none}
+  .editor-body{display:grid;grid-template-columns:minmax(0,1fr) 430px;min-height:0}
+  .form-pane{overflow:auto;padding:22px 26px 42px;scrollbar-gutter:stable}
+  .preview-pane{overflow:auto;padding:22px 18px 32px;border-left:1px solid var(--line);background:var(--paper-2)}
+  .preview-pane .preview-label{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px}
+  .preview-pane .preview-label span{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .preview-pane .sheet-scale{justify-content:flex-start}
+  .editor-foot{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:12px 18px;border-top:1px solid var(--line);background:var(--surface);flex-wrap:wrap;
+  }
+  .editor-foot-left,.editor-foot-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .mobile-tabs{display:none;gap:6px;padding:8px 18px;border-bottom:1px solid var(--line);background:var(--surface)}
+  .mobile-tabs button{flex:1;min-height:34px;border:1px solid var(--line);background:var(--paper);font-size:12px;border-radius:2px}
+  .mobile-tabs button[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+  /* form */
+  .form-error{
+    display:none;margin:0 0 18px;padding:10px 12px;border:1px solid #d8b7ae;background:#fbefec;
+    color:var(--danger);font-size:13px;line-height:1.4;
+  }
+  .form-error.show{display:block}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 20px}
+  .chip{
+    border:1px solid var(--line);background:var(--surface);border-radius:99px;
+    padding:4px 8px;font-family:var(--mono);font-size:10.5px;color:var(--muted);
+  }
+  .chip:hover{border-color:var(--ink);color:var(--ink)}
+  .chip.ok{border-color:#b9d3c3;background:#eff7f2;color:var(--accent)}
+  fieldset{border:0;padding:0;margin:0 0 26px;min-width:0}
+  legend{display:flex;align-items:baseline;gap:9px;width:100%;padding:0 0 10px;margin:0 0 12px;border-bottom:1px solid var(--line)}
+  .section-index{font-family:var(--mono);font-size:10px;color:var(--accent);letter-spacing:.08em}
+  legend strong{font-size:13px;font-weight:600;letter-spacing:.01em}
+  legend span.hint{font-size:11.5px;color:var(--muted);font-weight:400;margin-left:auto;text-align:right}
+  .form-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:13px 14px}
+  .field{display:flex;flex-direction:column;gap:5px;min-width:0}
+  .field.span-2{grid-column:1/-1}
+  .field label{font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  .field label .req{color:var(--danger)}
+  .field input[type=text],.field input[type=email],.field input[type=date],.field select,.field textarea{
+    width:100%;border:1px solid var(--line-strong);border-radius:var(--r);
+    background:#fff;padding:9px 10px;font-size:13.5px;line-height:1.35;
+    transition:border-color .16s var(--ease),box-shadow .16s var(--ease);
+  }
+  .field textarea{resize:vertical;min-height:76px}
+  .field input::placeholder,.field textarea::placeholder{color:#9a9da3}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(31,92,67,.14)}
+  .field.has-error input,.field.has-error textarea,.field.has-error select{border-color:var(--danger);box-shadow:0 0 0 3px rgba(156,59,46,.10)}
+  .field .help{font-size:11px;color:var(--muted);line-height:1.35}
+  .field .error{display:none;font-size:11.5px;color:var(--danger)}
+  .field.has-error .error{display:block}
+  .checkline{display:flex;align-items:flex-start;gap:9px;font-size:13px;line-height:1.4;padding:2px 0}
+  .checkline input{width:16px;height:16px;margin-top:1px;accent-color:var(--accent)}
+  .upload-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .upload{
+    position:relative;display:flex;align-items:center;gap:11px;min-height:78px;
+    border:1px dashed var(--line-strong);border-radius:2px;background:var(--surface);
+    padding:10px;cursor:pointer;transition:border-color .16s var(--ease),background .16s var(--ease);
+  }
+  .upload:hover{border-color:var(--ink);background:#fff}
+  .upload:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(31,92,67,.14)}
+  .upload input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+  .upload-plus{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid var(--line-strong);font-family:var(--mono);font-size:16px;color:var(--muted);flex:none}
+  .upload-copy{min-width:0}
+  .upload-copy strong{display:block;font-size:12.5px;font-weight:500}
+  .upload-copy small{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+  .upload-thumb{width:44px;height:44px;object-fit:cover;border:1px solid var(--line);display:none;flex:none}
+  .upload.has-file .upload-thumb{display:block}
+  .upload.has-file .upload-plus{display:none}
+  .upload-clear{position:absolute;top:-7px;right:-7px;width:20px;height:20px;border-radius:50%;border:1px solid var(--line-strong);background:var(--surface);font-family:var(--mono);font-size:11px;line-height:1;display:none;align-items:center;justify-content:center}
+  .upload.has-file .upload-clear{display:flex}
+  .upload-clear:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .inline-note{font-size:11.5px;color:var(--muted);margin:8px 0 0}
+  .toast{
+    position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(12px);
+    background:var(--ink);color:#fff;padding:10px 14px;border-radius:2px;font-size:13px;
+    opacity:0;pointer-events:none;transition:opacity .2s var(--ease),transform .2s var(--ease);
+    z-index:100;max-width:min(520px,90vw);
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .toast.error{background:var(--danger)}
+
+  @media (max-width:980px){
+    .intro{grid-template-columns:1fr;gap:14px}
+    .intro h1{max-width:18ch}
+    .editor-body{grid-template-columns:1fr}
+    .preview-pane{display:none}
+    .mobile-tabs{display:flex}
+    body[data-pane="preview"] .form-pane{display:none}
+    body[data-pane="preview"] .preview-pane{display:block;border-left:0}
+    body[data-pane="preview"] .preview-pane .sheet-scale{justify-content:center}
+    .editor-shell{height:94vh}
+  }
+  @media (max-width:680px){
+    .topbar{align-items:flex-start;flex-direction:column;gap:10px}
+    .top-actions{width:100%;justify-content:flex-start}
+    .top-actions .btn{flex:1;min-width:0}
+    .form-grid,.upload-grid{grid-template-columns:1fr}
+    .field.span-2{grid-column:auto}
+    legend span.hint{display:none}
+    dialog.editor{width:100vw;max-height:100vh;height:100vh;border:0;border-radius:0}
+    .editor-shell{height:100vh}
+    .page{padding-bottom:40px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+  }
+
+  /* ── Print: only the sheet ─────────────────────────────── */
+  @media print{
+    @page{size:A4;margin:0}
+    html,body{background:#fff!important}
+    body *{visibility:hidden!important}
+    #printArea,#printArea *{visibility:visible!important}
+    #printArea{position:absolute;left:0;top:0;width:210mm;margin:0;padding:0}
+    #printArea .sheet-scale{transform:none!important;width:auto!important;height:auto!important;display:block;overflow:visible}
+    #printArea .sheet{transform:none!important;box-shadow:none!important;margin:0}
+    .no-print,dialog,.toast{display:none!important}
+  }
+</style>
+</head>
+<body data-pane="form">
+
+<header class="topbar no-print">
+  <div class="brand">
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <polygon points="50,3 94,27 94,73 50,97 6,73 6,27" fill="none" stroke="#14161a" stroke-width="6"/>
+      <text x="50" y="62" text-anchor="middle" font-size="34" font-family="'IBM Plex Mono',monospace" fill="#14161a">PS</text>
+    </svg>
+    <span class="brand-word">Progetto Siliceo</span>
+    <span class="brand-divider"></span>
+    <span class="brand-sanrebot">SANREBOT</span>
+  </div>
+  <div class="top-actions">
+    <span id="statusChip" class="status-chip warn"><span class="dot"></span><span id="statusText">Bozza incompleta</span></span>
+    <button type="button" class="btn primary" id="openBtn">Compila scheda</button>
+    <button type="button" class="btn" id="printBtn">Stampa / PDF</button>
+    <button type="button" class="btn ghost" id="jsonBtn">Scarica JSON</button>
+    <label class="btn ghost" for="importInput">Carica JSON
+      <input id="importInput" type="file" accept="application/json,.json" hidden>
+    </label>
+  </div>
+</header>
+
+<main class="page">
+  <section class="intro no-print">
+    <div>
+      <p class="kicker">SanRebot 2026 · schede autori</p>
+      <h1>La scheda prende forma mentre scrivi.</h1>
+      <p>Compila i dati, carica la foto dell’autore e la copertina: l’anteprima si aggiorna in tempo reale. I file restano nel browser finché non li esporti.</p>
+      <div class="intro-actions">
+        <button type="button" class="btn primary" id="openBtn2">Apri il modulo</button>
+        <button type="button" class="textlink" id="sampleBtn">Carica esempio: Il Falla</button>
+      </div>
+    </div>
+    <div>
+      <p class="kicker">Cosa serve</p>
+      <p>Nome e biografia, titolo e testo, autore del testo, tool musicale, canale di provenienza. Le foto sono facoltative ma rendono la scheda stampabile.</p>
+    </div>
+  </section>
+
+  <div class="stage-head no-print">
+    <div class="stage-title"><strong>Anteprima</strong><span>· A4</span></div>
+    <div class="stage-meta">
+      <span class="status-chip" id="missingChip"><span class="dot"></span><span id="missingText">0 dati mancanti</span></span>
+      <button type="button" class="btn small" id="printBtn2">Stampa / PDF</button>
+    </div>
+  </div>
+
+  <div id="printArea">
+    <div class="sheet-scale" id="sheetScale">
+      <div id="sheetMount"></div>
+    </div>
+  </div>
+</main>
+
+<dialog class="editor" id="editor" aria-labelledby="editorTitle">
+  <form id="sheetForm" class="editor-shell" novalidate>
+    <header class="editor-head">
+      <div class="editor-head-left">
+        <h2 id="editorTitle">Dati della scheda</h2>
+        <span class="status-chip" id="editorStatus"><span class="dot"></span><span id="editorStatusText">Bozza</span></span>
+      </div>
+      <button type="button" class="btn ghost" id="closeBtn" aria-label="Chiudi il modulo">Chiudi</button>
+    </header>
+
+    <nav class="mobile-tabs" aria-label="Vista modulo">
+      <button type="button" data-tab="form" aria-selected="true">Dati</button>
+      <button type="button" data-tab="preview" aria-selected="false">Anteprima</button>
+    </nav>
+
+    <div class="editor-body">
+      <div class="form-pane">
+        <div id="formError" class="form-error" role="alert"></div>
+        <div id="missingChips" class="chips"></div>
+
+        <fieldset>
+          <legend><span class="section-index">01</span><strong>Artista</strong><span class="hint">Chi canta, chi scrive, come si presenta</span></legend>
+          <div class="form-grid">
+            <div class="field span-2" data-field="artistName">
+              <label for="f-artistName">Nome artista <span class="req">*</span></label>
+              <input id="f-artistName" data-key="artistName" type="text" placeholder="es. Il Falla" autocomplete="off">
+              <span class="error">Serve il nome dell’artista.</span>
+            </div>
+            <div class="field span-2">
+              <label for="f-artistBio">Biografia / descrizione</label>
+              <textarea id="f-artistBio" data-key="artistBio" rows="4" placeholder="3–5 righe: chi è, cosa fa, perché è interessante."></textarea>
+              <span class="help">La scheda stampa mostrerà questo testo nella sezione Biografia.</span>
+            </div>
+            <div class="field span-2">
+              <div class="upload-grid">
+                <label class="upload" id="uploadAuthor">
+                  <input id="f-authorPhoto" type="file" accept="image/*" data-photo="authorPhoto">
+                  <span class="upload-plus">+</span>
+                  <span class="upload-copy"><strong>Foto autore</strong><small>Verticale · JPG/PNG</small></span>
+                  <img class="upload-thumb" data-thumb="authorPhoto" alt="">
+                  <button type="button" class="upload-clear" data-clear-photo="authorPhoto" aria-label="Rimuovi foto autore">×</button>
+                </label>
+                <label class="upload" id="uploadCover">
+                  <input id="f-coverPhoto" type="file" accept="image/*" data-photo="coverPhoto">
+                  <span class="upload-plus">+</span>
+                  <span class="upload-copy"><strong>Copertina</strong><small>Quadrata · JPG/PNG</small></span>
+                  <img class="upload-thumb" data-thumb="coverPhoto" alt="">
+                  <button type="button" class="upload-clear" data-clear-photo="coverPhoto" aria-label="Rimuovi copertina">×</button>
+                </label>
+              </div>
+              <p class="inline-note">Le immagini restano nel browser e vengono incluse nel PDF e nel JSON esportato.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="section-index">02</span><strong>Brano</strong><span class="hint">Dati che finiscono nella scheda stampa</span></legend>
+          <div class="form-grid">
+            <div class="field span-2" data-field="title">
+              <label for="f-title">Titolo del brano <span class="req">*</span></label>
+              <input id="f-title" data-key="title" type="text" placeholder="es. L’utopia del cuore">
+              <span class="error">Serve il titolo.</span>
+            </div>
+            <div class="field span-2">
+              <label for="f-lyrics">Testo della canzone</label>
+              <textarea id="f-lyrics" data-key="lyrics" rows="7" placeholder="Incolla il testo integrale. Non viene stampato nella scheda: serve per l’archivio e per la citazione."></textarea>
+            </div>
+            <div class="field" data-field="textAuthor">
+              <label for="f-textAuthor">Autore del testo <span class="req">*</span></label>
+              <input id="f-textAuthor" data-key="textAuthor" type="text" placeholder="es. Effysia">
+              <span class="error">Serve l’autore del testo.</span>
+            </div>
+            <div class="field" data-field="musicTool">
+              <label for="f-musicTool">Tool musicale <span class="req">*</span></label>
+              <input id="f-musicTool" data-key="musicTool" type="text" list="tools" placeholder="es. Suno">
+              <datalist id="tools"><option value="Suno"><option value="ACE-Step"><option value="Udio"><option value="Stable Audio"></datalist>
+              <span class="error">Serve il tool musicale.</span>
+            </div>
+            <div class="field">
+              <label for="f-video">Video</label>
+              <select id="f-video" data-key="video"><option value="No">No</option><option value="Sì">Sì</option></select>
+            </div>
+            <div class="field">
+              <label for="f-duration">Durata</label>
+              <input id="f-duration" data-key="duration" type="text" placeholder="es. 3:12">
+            </div>
+            <div class="field">
+              <label for="f-genre">Genere / ambiente</label>
+              <input id="f-genre" data-key="genre" type="text" placeholder="es. pop elettronico">
+            </div>
+            <div class="field">
+              <label for="f-language">Lingua</label>
+              <input id="f-language" data-key="language" type="text" value="Italiano">
+            </div>
+            <div class="field">
+              <label for="f-publicationDate">Data di pubblicazione</label>
+              <input id="f-publicationDate" data-key="publicationDate" type="date">
+            </div>
+            <div class="field">
+              <label for="f-channel">Canale di provenienza</label>
+              <input id="f-channel" data-key="channel" type="text" placeholder="@canale">
+              <span class="help">Il canale/gruppo Telegram del network a cui il brano è associato.</span>
+            </div>
+            <div class="field">
+              <label for="f-section">Sezione</label>
+              <select id="f-section" data-key="section">
+                <option value="">Da definire</option>
+                <option value="Gara">Gara</option>
+                <option value="FuoriSanRebot">FuoriSanRebot</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-interview">Intervista</label>
+              <select id="f-interview" data-key="interview">
+                <option value="">Da definire</option>
+                <option value="Sì">Sì</option>
+                <option value="No">No</option>
+              </select>
+            </div>
+            <div class="field span-2">
+              <label for="f-citation">Citazione per la stampa</label>
+              <input id="f-citation" data-key="citation" type="text" placeholder="Una frase dal testo o una dichiarazione dell’artista.">
+            </div>
+            <div class="field">
+              <label for="f-citationAuthor">Chi la dice</label>
+              <input id="f-citationAuthor" data-key="citationAuthor" type="text" placeholder="es. Effysia">
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="section-index">03</span><strong>Scheda tecnica e AI</strong><span class="hint">Trasparenza: cosa è umano, cosa è AI</span></legend>
+          <div class="form-grid">
+            <div class="field span-2">
+              <label for="f-aiDescription">Dichiarazione AI <span class="req">*</span></label>
+              <textarea id="f-aiDescription" data-key="aiDescription" rows="3" placeholder="es. Musica generata con Suno; testo scritto da …, autore umano. Nessun altro uso di AI dichiarato."></textarea>
+              <span class="error">Se il brano usa AI, la descrizione è obbligatoria.</span>
+            </div>
+            <div class="field">
+              <label for="f-techPrompt">Prompt / autore del prompt</label>
+              <input id="f-techPrompt" data-key="techPrompt" type="text" placeholder="es. Kontrovento">
+            </div>
+            <div class="field">
+              <label for="f-techAudio">Formato audio</label>
+              <input id="f-techAudio" data-key="techAudio" type="text" placeholder="es. WAV 48 kHz / MP3 320">
+            </div>
+            <div class="field span-2">
+              <label class="checkline"><input id="f-aiUsed" data-key="aiUsed" type="checkbox" checked> Il brano usa strumenti o metodi AI</label>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="section-index">04</span><strong>Contatti</strong><span class="hint">Per la stampa e per il network</span></legend>
+          <div class="form-grid">
+            <div class="field">
+              <label for="f-contact">Contatto stampa</label>
+              <input id="f-contact" data-key="contact" type="text" placeholder="Nome e cognome">
+            </div>
+            <div class="field">
+              <label for="f-email">Email</label>
+              <input id="f-email" data-key="email" type="email" placeholder="nome@esempio.it">
+            </div>
+            <div class="field span-2">
+              <label for="f-social">Social</label>
+              <input id="f-social" data-key="social" type="text" placeholder="@profilo · TikTok / Instagram / YouTube">
+            </div>
+            <div class="field span-2">
+              <label for="f-notes">Note interne</label>
+              <textarea id="f-notes" data-key="notes" rows="3" placeholder="Non viene stampato. Serve a noi per il montaggio o le verifiche."></textarea>
+            </div>
+          </div>
+        </fieldset>
+      </div>
+
+      <aside class="preview-pane" aria-label="Anteprima della scheda">
+        <div class="preview-label"><span>Anteprima live</span><span id="previewStatus">bozza</span></div>
+        <div class="sheet-scale" id="miniScale">
+          <div id="miniMount"></div>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="editor-foot">
+      <div class="editor-foot-left">
+        <button type="button" class="btn ghost" id="resetBtn">Nuova scheda</button>
+      </div>
+      <div class="editor-foot-right">
+        <button type="button" class="btn ghost" id="jsonBtn2">Scarica JSON</button>
+        <button type="button" class="btn" id="printBtn3">Stampa / PDF</button>
+        <button type="submit" class="btn primary" id="saveBtn">Salva scheda</button>
+      </div>
+    </footer>
+  </form>
+</dialog>
+
+<template id="sheetTemplate">
+  <article class="sheet" data-sheet>
+    <header class="sheet-letterhead">
+      <div class="sheet-lh-left">
+        <svg viewBox="0 0 100 100" aria-label="logo esagonale">
+          <polygon points="50,3 94,27 94,73 50,97 6,73 6,27" fill="none" stroke="#111" stroke-width="6"/>
+          <text x="50" y="62" text-anchor="middle" font-size="34" font-family="'IBM Plex Mono',monospace" fill="#111">PS</text>
+        </svg>
+        <span class="sheet-wordmark">Progetto Siliceo</span>
+      </div>
+      <span class="sheet-sanrebot">SANREBOT</span>
+    </header>
+    <div class="sheet-band"></div>
+    <div class="sheet-content">
+      <div class="sheet-head">
+        <div>
+          <p class="sheet-kicker">Scheda stampa · SanRebot 2026</p>
+          <h1 data-bind="artistName" data-empty="Nome artista">Nome artista</h1>
+        </div>
+        <span class="section-badge" data-bind="section" data-empty="Sezione da definire">Sezione da definire</span>
+      </div>
+
+      <div class="media-row">
+        <figure class="media-card author">
+          <div class="media-frame" data-frame="authorPhoto">
+            <img data-img="authorPhoto" alt="Foto dell’autore">
+            <span class="media-placeholder">Foto autore</span>
+          </div>
+          <figcaption>Autore</figcaption>
+        </figure>
+        <figure class="media-card cover">
+          <div class="media-frame" data-frame="coverPhoto">
+            <img data-img="coverPhoto" alt="Copertina del brano">
+            <span class="media-placeholder">Copertina</span>
+          </div>
+          <figcaption>Copertina</figcaption>
+        </figure>
+        <div class="media-meta">
+          <span class="eyebrow">Brano</span>
+          <h2 class="song-title" data-bind="title" data-empty="Titolo del brano">Titolo del brano</h2>
+          <p class="channel" data-bind="channel" data-empty="@canale di provenienza">@canale di provenienza</p>
+          <p class="pubdate"><span data-bind="publicationDate" data-empty="data da definire">data da definire</span></p>
+        </div>
+      </div>
+
+      <blockquote class="citation" data-citation>
+        <p>«<span data-bind="citation"></span>»</p>
+        <cite data-bind="citationAuthor"></cite>
+      </blockquote>
+
+      <section>
+        <h2>Biografia</h2>
+        <p class="bio" data-bind="artistBio" data-empty="Biografia da completare."></p>
+      </section>
+
+      <section>
+        <h2>Dati del brano</h2>
+        <div class="data-grid">
+          <div><span class="lbl">Durata</span><span class="val" data-bind="duration" data-empty="da completare"></span></div>
+          <div><span class="lbl">Genere / ambiente</span><span class="val" data-bind="genre" data-empty="da completare"></span></div>
+          <div><span class="lbl">Lingua</span><span class="val" data-bind="language" data-empty="da completare"></span></div>
+          <div><span class="lbl">Video</span><span class="val" data-bind="video" data-empty="da completare"></span></div>
+          <div><span class="lbl">Intervista</span><span class="val" data-bind="interview" data-empty="da definire"></span></div>
+          <div><span class="lbl">Canale</span><span class="val" data-bind="channel" data-empty="da definire"></span></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Crediti</h2>
+        <div class="credits">
+          <div><span class="lbl">Testo</span><span class="val" data-bind="textAuthor" data-empty="da completare"></span></div>
+          <div><span class="lbl">Musica</span><span class="val" data-bind="musicTool" data-empty="da completare"></span></div>
+          <div><span class="lbl">AI</span><span class="val" data-bind="musicTool" data-empty="da completare"></span></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Scheda tecnica</h2>
+        <p class="tech" data-bind="techLine" data-empty="Musica, testo, prompt e formato audio da completare."></p>
+      </section>
+
+      <section class="ai-box">
+        <div class="ai-title">Dichiarazione di utilizzo di AI</div>
+        <div class="ai-line"><span class="box" data-ai-on>☑</span><span data-bind="aiLine"></span></div>
+        <div class="ai-line"><span class="box" data-ai-off>☐</span><span>Non applicabile — nessuna componente AI nella creazione di questo brano.</span></div>
+        <p class="ai-description" data-bind="aiDescription" data-empty="Descrizione AI da completare."></p>
+      </section>
+
+      <section>
+        <h2>Contatti</h2>
+        <div class="contacts">
+          <div><span class="lbl">Contatto stampa</span><span class="val" data-bind="contact" data-empty="da completare"></span></div>
+          <div><span class="lbl">Email</span><span class="val" data-bind="email" data-empty="da completare"></span></div>
+          <div><span class="lbl">Social</span><span class="val" data-bind="social" data-empty="da completare"></span></div>
+        </div>
+      </section>
+
+      <footer class="sheet-footer">
+        <span>PS | SanRebot — scheda stampa</span>
+        <span>bozza · modulo web</span>
+      </footer>
+    </div>
+  </article>
+</template>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  const $ = (sel, root=document) => root.querySelector(sel);
+  const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
+  const dialog = $("#editor");
+  const form = $("#sheetForm");
+  const toast = $("#toast");
+  const STORAGE_KEY = "sanrebot-scheda-draft-v1";
+
+  const fields = [
+    "artistName","artistBio","authorPhoto","coverPhoto","title","lyrics","textAuthor","musicTool",
+    "video","duration","genre","language","publicationDate","channel","section","interview",
+    "citation","citationAuthor","contact","email","social","aiUsed","aiDescription","techPrompt",
+    "techAudio","notes"
+  ];
+
+  const state = {
+    artistName:"", artistBio:"", authorPhoto:"", coverPhoto:"",
+    title:"", lyrics:"", textAuthor:"", musicTool:"", video:"No",
+    duration:"", genre:"", language:"Italiano", publicationDate:"",
+    channel:"", section:"", interview:"", citation:"", citationAuthor:"",
+    contact:"", email:"", social:"", aiUsed:true, aiDescription:"",
+    techPrompt:"", techAudio:"", notes:""
+  };
+
+  const optionalLabels = [
+    ["authorPhoto","foto autore"],["coverPhoto","copertina"],["duration","durata"],
+    ["genre","genere"],["publicationDate","data pubblicazione"],["channel","canale"],
+    ["contact","contatto"],["email","email"],["social","social"],["section","sezione"],
+    ["interview","intervista"],["techPrompt","prompt"],["techAudio","formato audio"]
+  ];
+
+  const sample = {
+    artistName:"Il Falla",
+    artistBio:"Il Falla è un artista milanese, interista praticante e — per sua stessa definizione — «patrimonio trascurabile». Ha una testa dalle dimensioni artisticamente importanti e una barba che ha scelto l’autogestione. Il fisico c’è, presumibilmente, ma preferisce non interferire con il progetto musicale. Vive a Milano, tifa Inter e continua inspiegabilmente a credere nell’umanità: da questa serie di scelte discutibili nasce «L’utopia del cuore».",
+    title:"L’utopia del cuore",
+    textAuthor:"Effysia",
+    musicTool:"Suno",
+    video:"No",
+    language:"Italiano",
+    channel:"@ilsantoeinchiesa2024",
+    citation:"Se questo mondo ha perso il cuore, io voglio ancora cercarlo.",
+    citationAuthor:"Effysia",
+    aiUsed:true,
+    aiDescription:"Musica generata con Suno; testo scritto da Effysia, autrice umana. Nessun altro uso di AI dichiarato.",
+    techPrompt:"",
+    techAudio:""
+  };
+
+  function empty(value){
+    return value === null || value === undefined || String(value).trim() === "";
+  }
+
+  function slugify(value){
+    return String(value || "scheda")
+      .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+      .toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"") || "scheda";
+  }
+
+  function formatDate(value){
+    if(empty(value)) return "";
+    const parts = String(value).split("-");
+    if(parts.length !== 3) return value;
+    return `${parts[2]}/${parts[1]}/${parts[0]}`;
+  }
+
+  function formatVideo(value){
+    if(empty(value)) return "";
+    return value === "Sì" ? "Sì" : "No";
+  }
+
+  function techLine(){
+    const music = empty(state.musicTool) ? "da completare" : state.musicTool;
+    const text = empty(state.textAuthor) ? "da completare" : state.textAuthor;
+    const prompt = empty(state.techPrompt) ? "da completare" : state.techPrompt;
+    const audio = empty(state.techAudio) ? "da completare" : state.techAudio;
+    return `Musica: ${music} · Testo: ${text} · Prompt: ${prompt} · Audio: ${audio}`;
+  }
+
+  function aiLine(){
+    return state.aiUsed
+      ? `Il brano fa uso di strumenti/metodi AI: ${empty(state.musicTool) ? "tool da completare" : state.musicTool}.`
+      : "Non applicabile — nessuna componente AI nella creazione di questo brano.";
+  }
+
+  function missingOptional(){
+    return optionalLabels.filter(([key]) => empty(state[key])).map(([,label]) => label);
+  }
+
+  function requiredMissing(){
+    const missing = [];
+    if(empty(state.artistName)) missing.push("artistName");
+    if(empty(state.title)) missing.push("title");
+    if(empty(state.textAuthor)) missing.push("textAuthor");
+    if(empty(state.musicTool)) missing.push("musicTool");
+    if(state.aiUsed && empty(state.aiDescription)) missing.push("aiDescription");
+    return missing;
+  }
+
+  function updateStatus(){
+    const req = requiredMissing();
+    const opt = missingOptional();
+    const chip = $("#statusChip");
+    const text = $("#statusText");
+    const missingChip = $("#missingChip");
+    const missingText = $("#missingText");
+    const editorStatus = $("#editorStatus");
+    const editorStatusText = $("#editorStatusText");
+    const previewStatus = $("#previewStatus");
+
+    chip.classList.remove("warn","ready");
+    missingChip.classList.remove("warn","ready");
+    editorStatus.classList.remove("warn","ready");
+
+    let label = "";
+    let cls = "warn";
+    if(req.length){
+      label = "Bozza incompleta";
+      cls = "warn";
+    } else if(opt.length){
+      label = `Bozza · ${opt.length} dati mancanti`;
+      cls = "warn";
+    } else {
+      label = "Pronta";
+      cls = "ready";
+    }
+    text.textContent = label;
+    chip.classList.add(cls);
+    missingText.textContent = opt.length ? `${opt.length} dati mancanti` : "tutti i dati presenti";
+    missingChip.classList.add(opt.length ? "warn" : "ready");
+    editorStatusText.textContent = label;
+    editorStatus.classList.add(cls);
+    previewStatus.textContent = req.length ? "incompleta" : (opt.length ? "bozza" : "pronta");
+
+    const chips = $("#missingChips");
+    chips.innerHTML = "";
+    if(!req.length && !opt.length){
+      const ok = document.createElement("span");
+      ok.className = "chip ok";
+      ok.textContent = "Scheda completa";
+      chips.appendChild(ok);
+      return;
+    }
+    const all = [...req.map(k => [k, fieldLabel(k)]), ...optionalLabels.filter(([key]) => empty(state[key]))];
+    all.forEach(([key,label]) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip";
+      b.textContent = `manca: ${label}`;
+      b.addEventListener("click", () => focusField(key));
+      chips.appendChild(b);
+    });
+  }
+
+  function fieldLabel(key){
+    const map = {
+      artistName:"nome artista", title:"titolo", textAuthor:"autore testo",
+      musicTool:"tool musicale", aiDescription:"dichiarazione AI"
+    };
+    return map[key] || key;
+  }
+
+  function focusField(key){
+    const input = document.querySelector(`[data-key="${key}"]`);
+    if(!input) return;
+    if(input.offsetParent === null){
+      // se il campo è in una sezione chiusa o fuori vista, apri il modulo
+      if(!dialog.open) openEditor();
+    }
+    input.focus({preventScroll:true});
+    const pane = input.closest(".form-pane");
+    if(pane) pane.scrollTo({top:Math.max(0, input.offsetTop - 120), behavior:"smooth"});
+  }
+
+  function render(){
+    $$("[data-bind]").forEach(el => {
+      const key = el.dataset.bind;
+      let value = state[key];
+      if(key === "publicationDate") value = formatDate(value);
+      if(key === "video") value = formatVideo(value);
+      if(key === "section"){
+        value = empty(value) ? "Sezione da definire" : value;
+      }
+      if(key === "techLine") value = techLine();
+      if(key === "aiLine") value = aiLine();
+      if(key === "aiDescription") value = state.aiUsed ? (state.aiDescription || "") : "";
+      if(empty(value)){
+        el.textContent = el.dataset.empty || "da completare";
+        el.classList.add("is-missing");
+      } else {
+        el.textContent = value;
+        el.classList.remove("is-missing");
+      }
+    });
+
+    // citazione: mostrala solo se c'è almeno la frase
+    $$("[data-citation]").forEach(el => {
+      el.classList.toggle("is-empty", empty(state.citation) && empty(state.citationAuthor));
+    });
+
+    // immagini
+    [["authorPhoto","authorPhoto"],["coverPhoto","coverPhoto"]].forEach(([key]) => {
+      $$(`[data-img="${key}"]`).forEach(img => {
+        if(empty(state[key])){
+          img.removeAttribute("src");
+          img.closest(".media-frame")?.classList.remove("has-image");
+        } else {
+          img.src = state[key];
+          img.closest(".media-frame")?.classList.add("has-image");
+        }
+      });
+      $$(`[data-thumb="${key}"]`).forEach(img => {
+        if(empty(state[key])){
+          img.removeAttribute("src");
+          img.closest(".upload")?.classList.remove("has-file");
+        } else {
+          img.src = state[key];
+          img.closest(".upload")?.classList.add("has-file");
+        }
+      });
+    });
+
+    // dichiarazione AI: box e descrizione
+    $$("[data-ai-on]").forEach(el => el.textContent = state.aiUsed ? "☑" : "☐");
+    $$("[data-ai-off]").forEach(el => el.textContent = state.aiUsed ? "☐" : "☑");
+    $$("[data-bind='aiDescription']").forEach(el => {
+      el.style.display = state.aiUsed ? "" : "none";
+    });
+
+    updateStatus();
+  }
+
+  function syncForm(){
+    fields.forEach(key => {
+      const input = document.querySelector(`[data-key="${key}"]`);
+      if(!input) return;
+      if(input.type === "checkbox") input.checked = !!state[key];
+      else input.value = state[key] ?? "";
+    });
+    $$("[data-photo]").forEach(input => {
+      const key = input.dataset.photo;
+      const thumb = document.querySelector(`[data-thumb="${key}"]`);
+      const wrap = input.closest(".upload");
+      if(empty(state[key])){
+        thumb?.removeAttribute("src");
+        wrap?.classList.remove("has-file");
+      } else {
+        if(thumb) thumb.src = state[key];
+        wrap?.classList.add("has-file");
+      }
+    });
+  }
+
+  function setStateFromRecord(record){
+    const r = record || {};
+    const pick = (...vals) => vals.find(v => v !== undefined && v !== null && String(v).trim() !== "") || "";
+    state.artistName = pick(r.autore, r.artistName);
+    state.artistBio = pick(r.descrizione_autore, r.artistBio);
+    state.title = pick(r.titolo, r.title);
+    state.lyrics = pick(r.testo, r.lyrics);
+    state.textAuthor = pick(r.testo_autore, r.textAuthor);
+    state.musicTool = pick(r.musica_tool, r.musicTool);
+    state.video = pick(r.video, r.video) || "No";
+    state.duration = pick(r.durata, r.duration);
+    state.genre = pick(r.genere, r.genre);
+    state.language = pick(r.lingua, r.language) || "Italiano";
+    state.publicationDate = pick(r.data_pubblicazione, r.publicationDate);
+    state.channel = pick(r.canale, r.channel);
+    state.section = pick(r.sezione, r.section);
+    state.interview = pick(r.disponibile_intervista, r.interview);
+    state.citation = pick(r.citazione, r.citation);
+    state.citationAuthor = pick(r.citazione_autore, r.citationAuthor);
+    state.contact = pick(r.contatto, r.contact);
+    state.email = pick(r.email, r.email);
+    state.social = pick(r.social, r.social);
+    state.aiUsed = r.aiUsed !== undefined ? !!r.aiUsed : !empty(pick(r.descrizione_ai, r.aiDescription));
+    state.aiDescription = pick(r.descrizione_ai, r.aiDescription);
+    state.techPrompt = pick(r.techPrompt, r.prompt);
+    state.techAudio = pick(r.techAudio, r.audio);
+    state.notes = pick(r.nota, r.notes);
+    if(r.immagini){
+      state.authorPhoto = pick(r.immagini.autore, r.authorPhoto);
+      state.coverPhoto = pick(r.immagini.copertina, r.coverPhoto);
+    } else {
+      state.authorPhoto = pick(r.authorPhoto);
+      state.coverPhoto = pick(r.coverPhoto);
+    }
+  }
+
+  function buildRecord(){
+    const channel = empty(state.channel) ? "da definire" : state.channel;
+    const section = empty(state.section) ? null : state.section;
+    const record = {
+      slug: slugify(state.artistName),
+      autore: state.artistName,
+      descrizione_autore: state.artistBio,
+      titolo: state.title,
+      testo_autore: state.textAuthor,
+      musica_tool: state.musicTool,
+      video: state.video,
+      lingua: state.language,
+      canale: channel,
+      canale_fonte: "Modulo web SanRebot 2026",
+      durata: empty(state.duration) ? null : state.duration,
+      genere: empty(state.genre) ? null : state.genre,
+      data_pubblicazione: empty(state.publicationDate) ? null : state.publicationDate,
+      contatto: empty(state.contact) ? null : state.contact,
+      email: empty(state.email) ? null : state.email,
+      social: empty(state.social) ? null : state.social,
+      foto: null,
+      disponibile_intervista: empty(state.interview) ? null : state.interview,
+      sezione: section,
+      citazione: state.citation,
+      citazione_autore: state.citationAuthor,
+      descrizione_ai: state.aiDescription,
+      scheda_tecnica: techLine(),
+      fonte: "Modulo web SanRebot 2026",
+      stato: requiredMissing().length ? "bozza — dati mancanti" : (missingOptional().length ? "bozza — dati parziali" : "pronta"),
+      testo: state.lyrics,
+      note: state.notes,
+      immagini: {
+        autore: state.authorPhoto || null,
+        copertina: state.coverPhoto || null
+      }
+    };
+    return record;
+  }
+
+  function validate(){
+    const missing = requiredMissing();
+    $$(".field").forEach(f => f.classList.remove("has-error"));
+    $$("[aria-invalid]").forEach(el => el.removeAttribute("aria-invalid"));
+    const error = $("#formError");
+    if(!missing.length){
+      error.classList.remove("show");
+      error.textContent = "";
+      return true;
+    }
+    missing.forEach(key => {
+      const f = document.querySelector(`[data-field="${key}"]`);
+      if(f) f.classList.add("has-error");
+      const input = document.querySelector(`[data-key="${key}"]`);
+      if(input) input.setAttribute("aria-invalid","true");
+    });
+    error.textContent = "Completa i campi obbligatori: " + missing.map(fieldLabel).join(", ") + ".";
+    error.classList.add("show");
+    const pane = error.closest(".form-pane");
+    if(pane) pane.scrollTo({top:0, behavior:"smooth"});
+    const first = document.querySelector(`[data-key="${missing[0]}"]`);
+    first?.focus({preventScroll:true});
+    return false;
+  }
+
+  function openEditor(){
+    syncForm();
+    render();
+    if(typeof dialog.showModal === "function") dialog.showModal();
+    else dialog.setAttribute("open","");
+    document.body.style.overflow = "hidden";
+    setTimeout(() => {
+      fitSheets();
+      const first = $("#f-artistName");
+      if(first && !first.value) first.focus();
+    }, 30);
+  }
+
+  function closeEditor(){
+    if(dialog.open) dialog.close();
+    else dialog.removeAttribute("open");
+    document.body.style.overflow = "";
+  }
+
+  function toastMessage(message, isError=false){
+    toast.textContent = message;
+    toast.classList.toggle("error", isError);
+    toast.classList.add("show");
+    clearTimeout(toastMessage._t);
+    toastMessage._t = setTimeout(() => toast.classList.remove("show"), 3200);
+  }
+
+  function saveDraft(){
+    try{
+      const copy = {...state};
+      // evita di saturare localStorage con immagini enormi
+      if((copy.authorPhoto || "").length + (copy.coverPhoto || "").length > 2_500_000){
+        copy.authorPhoto = "";
+        copy.coverPhoto = "";
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(copy));
+    }catch(e){ /* silenzioso: il browser può negare lo storage */ }
+  }
+
+  function loadDraft(){
+    try{
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if(!raw) return false;
+      const data = JSON.parse(raw);
+      if(!data || typeof data !== "object") return false;
+      Object.assign(state, data);
+      return true;
+    }catch(e){ return false; }
+  }
+
+  function downloadJSON(){
+    const record = buildRecord();
+    const blob = new Blob([JSON.stringify(record, null, 2)], {type:"application/json"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `scheda-${record.slug}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    toastMessage("JSON scaricato. Include testo e immagini.");
+  }
+
+  function printCard(){
+    if(dialog.open) closeEditor();
+    setTimeout(() => window.print(), 120);
+  }
+
+  function handlePhoto(key, file){
+    if(!file) return;
+    if(!file.type.startsWith("image/")){
+      toastMessage("Seleziona un’immagine JPG o PNG.", true);
+      return;
+    }
+    if(file.size > 8 * 1024 * 1024){
+      toastMessage("Immagine troppo grande (max 8 MB).", true);
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      state[key] = String(reader.result || "");
+      render();
+      saveDraft();
+    };
+    reader.onerror = () => toastMessage("Non riesco a leggere l’immagine.", true);
+    reader.readAsDataURL(file);
+  }
+
+  function clearPhoto(key){
+    state[key] = "";
+    const input = document.querySelector(`[data-photo="${key}"]`);
+    if(input) input.value = "";
+    render();
+    saveDraft();
+  }
+
+  function fitSheets(){
+    $$(".sheet-scale").forEach(wrap => {
+      if(wrap.offsetParent === null) return;
+      const sheet = wrap.querySelector(".sheet");
+      if(!sheet) return;
+      const available = wrap.clientWidth;
+      if(!available) return;
+      const scale = Math.min(1, available / sheet.offsetWidth);
+      wrap.style.setProperty("--scale", String(scale));
+      wrap.style.height = `${sheet.offsetHeight * scale}px`;
+    });
+  }
+
+  function mountSheets(){
+    const tpl = $("#sheetTemplate");
+    const main = $("#sheetMount");
+    const mini = $("#miniMount");
+    if(!tpl || !main || !mini) return;
+    main.innerHTML = "";
+    mini.innerHTML = "";
+    main.appendChild(tpl.content.cloneNode(true));
+    mini.appendChild(tpl.content.cloneNode(true));
+    // la copia mini non deve avere id duplicati: non ne ha.
+  }
+
+  function init(){
+    mountSheets();
+
+    // eventi input
+    form.addEventListener("input", e => {
+      const key = e.target.dataset.key;
+      if(key){
+        state[key] = e.target.type === "checkbox" ? e.target.checked : e.target.value;
+        if(key === "aiUsed"){
+          // se disattivato, la descrizione non è obbligatoria ma resta nel record
+        }
+        render();
+        saveDraft();
+      }
+    });
+    form.addEventListener("change", e => {
+      const key = e.target.dataset.key;
+      if(key){
+        state[key] = e.target.type === "checkbox" ? e.target.checked : e.target.value;
+        render();
+        saveDraft();
+      }
+      if(e.target.matches("[data-photo]")){
+        handlePhoto(e.target.dataset.photo, e.target.files[0]);
+      }
+    });
+
+    // clear foto
+    $$("[data-clear-photo]").forEach(btn => {
+      btn.addEventListener("click", e => {
+        e.preventDefault();
+        e.stopPropagation();
+        clearPhoto(btn.dataset.clearPhoto);
+      });
+    });
+
+    // apertura/chiusura
+    ["#openBtn","#openBtn2"].forEach(sel => $(sel)?.addEventListener("click", openEditor));
+    $("#closeBtn")?.addEventListener("click", closeEditor);
+    dialog.addEventListener("click", e => {
+      if(e.target === dialog) closeEditor();
+    });
+    dialog.addEventListener("close", () => {
+      document.body.style.overflow = "";
+    });
+
+    // tabs mobile
+    $$("[data-tab]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const pane = btn.dataset.tab;
+        document.body.dataset.pane = pane;
+        $$("[data-tab]").forEach(b => b.setAttribute("aria-selected", String(b === btn)));
+        setTimeout(fitSheets, 30);
+      });
+    });
+
+    // submit
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      if(!validate()) return;
+      saveDraft();
+      closeEditor();
+      toastMessage("Scheda aggiornata. Puoi stamparla o scaricare il JSON.");
+    });
+
+    // stampa / json / reset / import / sample
+    ["#printBtn","#printBtn2","#printBtn3"].forEach(sel => $(sel)?.addEventListener("click", printCard));
+    ["#jsonBtn","#jsonBtn2"].forEach(sel => $(sel)?.addEventListener("click", downloadJSON));
+    $("#sampleBtn")?.addEventListener("click", () => {
+      Object.assign(state, sample);
+      syncForm();
+      render();
+      openEditor();
+    });
+    $("#resetBtn")?.addEventListener("click", () => {
+      if(!window.confirm("Azzerare la scheda corrente? I dati non salvati andranno persi.")) return;
+      fields.forEach(k => {
+        state[k] = (k === "language") ? "Italiano" : (k === "video" ? "No" : (k === "aiUsed" ? true : ""));
+      });
+      state.aiUsed = true;
+      syncForm();
+      render();
+      saveDraft();
+      toastMessage("Scheda azzerata.");
+    });
+
+    $("#importInput")?.addEventListener("change", e => {
+      const file = e.target.files[0];
+      if(!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try{
+          const data = JSON.parse(String(reader.result || "{}"));
+          setStateFromRecord(data.state || data);
+          syncForm();
+          render();
+          saveDraft();
+          openEditor();
+          toastMessage("JSON importato.");
+        }catch(err){
+          toastMessage("JSON non valido.", true);
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    });
+
+    // ripristino bozza
+    if(loadDraft()){
+      syncForm();
+      render();
+      toastMessage("Bozza locale recuperata.");
+    } else {
+      render();
+    }
+
+    // demo per test/print
+    const params = new URLSearchParams(location.search);
+    if(params.get("demo") === "1" || location.hash === "#demo"){
+      Object.assign(state, sample);
+      syncForm();
+      render();
+    }
+
+    // responsive scaling
+    window.addEventListener("resize", () => requestAnimationFrame(fitSheets));
+    if("ResizeObserver" in window){
+      const ro = new ResizeObserver(() => requestAnimationFrame(fitSheets));
+      $$(".sheet-scale").forEach(el => ro.observe(el));
+    }
+    requestAnimationFrame(fitSheets);
+    setTimeout(fitSheets, 300);
+
+    // debug/test hook
+    window.__sanrebot = {state, render, buildRecord, setStateFromRecord, syncForm, openEditor, closeEditor, fitSheets};
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
