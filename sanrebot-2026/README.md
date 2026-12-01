@@ -14,7 +14,9 @@ schede compilate, contatti o materiali riservati**. Quelli restano nel Drive del
 
 - `index.html` — hub: modulo, stato, programma, materiali, guida.
 - `form-scheda.html` — modulo standalone con anteprima A4, foto autore/copertina, stampa PDF,
-  export/import JSON. Non ha backend: i dati restano nel browser.
+  export/import JSON. Non ha backend: i dati restano nel browser finché non li esporti. Richiede
+  il consenso privacy per salvare/stampare/esportare; il consenso alla pubblicazione è separato
+  e facoltativo.
 - `programma.html` — bozza di programma: tre puntate, decisioni prese e aperte, calendario
   proposto.
 - `privacy.html` — informativa sul trattamento dei dati: titolare, finalità, consenso,
