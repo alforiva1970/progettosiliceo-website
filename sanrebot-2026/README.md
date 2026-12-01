@@ -17,6 +17,8 @@ schede compilate, contatti o materiali riservati**. Quelli restano nel Drive del
   export/import JSON. Non ha backend: i dati restano nel browser.
 - `programma.html` — bozza di programma: tre puntate, decisioni prese e aperte, calendario
   proposto.
+- `privacy.html` — informativa sul trattamento dei dati: titolare, finalità, consenso,
+  conservazione, diritti.
 - `lab.css` — stile condiviso dell’area (palette del sito).
 - `comunicato-stampa-sanrebot-2026.pdf`, `gazzetta-distopica-algorhilton.pdf`,
   `gazzetta-distopica-anteprima.jpg` — materiali già pubblici.

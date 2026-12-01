@@ -148,6 +148,21 @@ button,input,select,textarea{font:inherit}
 .step h4{margin:0 0 5px;font-family:var(--display);font-size:1.1rem;font-weight:600}
 .step p{margin:0;color:var(--ash);font-size:.9rem;line-height:1.5}
 
+/* legal */
+.legal{max-width:860px;padding:clamp(42px,6vw,78px) 0 20px}
+.legal h1{font-family:var(--display);font-size:clamp(2.2rem,5vw,4rem);line-height:1;letter-spacing:-.03em;margin:0 0 18px}
+.legal h2{font-family:var(--display);font-size:1.35rem;font-weight:600;margin:34px 0 10px;color:var(--paper)}
+.legal p,.legal li{color:var(--ash);font-size:1rem;line-height:1.65}
+.legal p{margin:0 0 14px}
+.legal ul{margin:0 0 18px;padding-left:1.2em}
+.legal li{margin:6px 0}
+.legal a{color:var(--flame);text-decoration:underline;text-underline-offset:3px}
+.legal a:hover{color:var(--paper)}
+.legal-box{border:1px solid var(--line);background:var(--graphite);padding:18px 20px;margin:18px 0 8px;border-radius:var(--radius)}
+.legal-box strong{display:block;font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--flame);margin-bottom:6px}
+.legal-box p{margin:0}
+.legal .btn{margin-top:6px}
+
 /* note */
 .note{
   border:1px solid var(--line);background:linear-gradient(180deg,rgba(217,119,6,.06),transparent 70%);
