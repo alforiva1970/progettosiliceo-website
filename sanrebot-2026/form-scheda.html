@@ -1056,6 +1056,8 @@
       citazione_autore: state.citationAuthor,
       descrizione_ai: state.aiDescription,
       scheda_tecnica: techLine(),
+      techPrompt: state.techPrompt,
+      techAudio: state.techAudio,
       fonte: "Modulo web SanRebot 2026",
       stato: requiredMissing().length ? "bozza — dati mancanti" : (missingOptional().length ? "bozza — dati parziali" : "pronta"),
       privacy_consent: !!state.privacyConsent,
