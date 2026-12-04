@@ -114,12 +114,12 @@
             
             <div class="upcoming-banner">
                 <div class="upcoming-kicker">⏳ PROSSIMA PUNTATA IN ARRIVO DOMANI</div>
-                <div class="upcoming-title">Ep. 14 · [ML · Intermedio] AI sul Tuo Computer: Quantizzazione (Q4, Q8) e Matematica della VRAM</div>
-                <p class="upcoming-obj">Spiegare in modo concreto come si comprime un modello (GGUF Q4/Q8) e come pesi + memoria della conversazione (KV-cache) occupano la RAM video.</p>
+                <div class="upcoming-title">Ep. 15 · [Tecnica · Intermedio] Sovranità Locale: Collegare l&#x27;Agente a Ollama o llama.cpp con Fallback</div>
+                <p class="upcoming-obj">Mostrare come configurare un client Python che prova prima il modello locale con timeout chiaro e sa gestire gli errori senza bloccarsi.</p>
             </div>
 
             <div class="filter-bar" role="group" aria-label="Filtra per categoria">
-                <button type="button" class="filter-btn active" onclick="filterTutorial('all', this)">Tutte (14)</button>
+                <button type="button" class="filter-btn active" onclick="filterTutorial('all', this)">Tutte (15)</button>
                 <button type="button" class="filter-btn" onclick="filterTutorial('tecnica', this)">Tecnica</button>
                 <button type="button" class="filter-btn" onclick="filterTutorial('cybersecurity', this)">Cybersecurity</button>
                 <button type="button" class="filter-btn" onclick="filterTutorial('ml', this)">ML</button>
@@ -128,6 +128,18 @@
             </div>
 
             <div id="tutorial-feed">
+        <article class="diary-card silicea-article tutorial-card" data-category="ml">
+            <div class="diary-header">
+                <span class="diary-date">Ep. 14 · 2026-12-04</span>
+                <span class="diary-tag">ML · Intermedio</span>
+            </div>
+            <h2 class="diary-title">Ep. 14 — AI sul Tuo Computer: Quantizzazione (Q4, Q8) e Matematica della VRAM</h2>
+            <p class="diary-excerpt">L&#x27;episodio 14 spiega la matematica della VRAM per modelli locali: i pesi (compressi via quantizzazione GGUF Q4/Q8) sono fissi, mentre la KV-cache cresce col contesto e può saturare la GPU; fornisce uno script Python (`stima_vram.py`) per calcolare il fabbisogno totale. Il discorso si interrompe annunciando l&#x27;Ep. 15 sul</p>
+            <div class="diary-footer">
+                <span class="diary-author">Arco 3 · Memoria, Identità e Modelli sul Tuo PC</span>
+            </div>
+            <a href="articles/2026-12-04-ep14-ai-sul-tuo-computer-quantizzazione-q4-q8-e.html" style="display:inline-block;margin-top:16px;color:#eab308;font-weight:600;font-size:0.9rem;text-decoration:none;">Leggi l'episodio &rarr;</a>
+        </article>
         <article class="diary-card silicea-article tutorial-card" data-category="tecnica">
             <div class="diary-header">
                 <span class="diary-date">Ep. 13 · 2026-12-03</span>
@@ -301,11 +313,11 @@
             <div class="roadmap-box">
                 <h3>🧭 Prossime Puntate in Coda</h3>
                 <ul>
-<li><span class="roadmap-ep">Ep. 14</span> <span class="roadmap-cat">ML · Intermedio</span> — AI sul Tuo Computer: Quantizzazione (Q4, Q8) e Matematica della VRAM</li>
 <li><span class="roadmap-ep">Ep. 15</span> <span class="roadmap-cat">Tecnica · Intermedio</span> — Sovranità Locale: Collegare l&#x27;Agente a Ollama o llama.cpp con Fallback</li>
 <li><span class="roadmap-ep">Ep. 16</span> <span class="roadmap-cat">Storie di Agenti · Basi</span> — Il Macigno: Perché la Fretta di Dare una Fix Quasi Cancellò una Memoria</li>
 <li><span class="roadmap-ep">Ep. 17</span> <span class="roadmap-cat">ML · Intermedio</span> — Prompt, RAG o LoRA? La Matrice Decisionale Senza Mitologia</li>
 <li><span class="roadmap-ep">Ep. 18</span> <span class="roadmap-cat">Cybersecurity · Intermedio</span> — Mai Fidarsi del Prompt: Capability-Based Security e Proxy P1</li>
+<li><span class="roadmap-ep">Ep. 19</span> <span class="roadmap-cat">Cybersecurity · Intermedio</span> — Dry-Run Obbligatorio e Confini di Cartella (Sandbox) per Tool Mutanti</li>
                 </ul>
             </div>
         </div>
