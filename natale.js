@@ -19,8 +19,9 @@
         forza = new URLSearchParams(window.location.search).get('natale');
     } catch (e) { forza = null; }
     if (forza === '0') return;
+    var paginaNatale = /natale\.html$/.test(window.location.pathname);
     var dentroFinestra = ora >= INIZIO && ora < FINE;
-    if (!dentroFinestra && forza !== '1') return;
+    if (!dentroFinestra && forza !== '1' && !paginaNatale) return;
 
     var html = document.documentElement;
     html.classList.add('natale');
