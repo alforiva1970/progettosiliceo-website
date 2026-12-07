@@ -1,0 +1,376 @@
+/* ============================================================
+   Tema natalizio 2026 — Progetto Siliceo (v3)
+   Tutto sotto `html.natale`: senza la classe il file è inerte.
+   Finestra in natale.js (08/12/2026 → 06/01/2027).
+   Rimozione: tools/natale.py --remove.
+
+   v3: scena completa — abeti con neve, trenino, regali, stella
+   di Natale, soldatini, fantasmino, ghirlanda di pungitopo con
+   bacche, musica sintetizzata (parte al click).
+   ============================================================ */
+
+html.natale {
+    --natale-oro: #e8c47a;
+    --natale-oro-chiaro: #f0d9a8;
+    --natale-oro-soft: rgba(232, 196, 122, 0.45);
+    --natale-rosso: #a33a1a;
+    --natale-verde: #162e24;
+
+    /* Il vestito: gli accenti del sito diventano oro di candela. */
+    --siliceo-amber: var(--natale-oro);
+    --siliceo-incandescence: var(--natale-oro-chiaro);
+    --siliceo-amber-glow: rgba(232, 196, 122, 0.20);
+    --siliceo-flame-warm: #c98a3a;
+    --siliceo-terracotta: var(--natale-rosso);
+    --accent-primary: var(--natale-oro);
+    --accent-secondary: var(--natale-oro-chiaro);
+    --accent-warm: #c98a3a;
+    --accent-glow: rgba(232, 196, 122, 0.20);
+    --border-accent: var(--natale-oro-soft);
+}
+
+/* Ghirlanda di pungitopo in cima: aghi, bacche rosse, luci d'oro. */
+html.natale body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 16px;
+    background-color: var(--natale-verde);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='16' viewBox='0 0 140 16'%3E%3Cpath d='M0 16V6Q10 0 20 5Q30 -1 40 5Q50 -1 60 5Q70 -1 80 5Q90 -1 100 5Q110 -1 120 5Q130 -1 140 5V16Z' fill='%23162e24'/%3E%3Cpath d='M0 16V8Q12 3 24 7Q36 2 48 7Q60 2 72 7Q84 2 96 7Q108 2 120 7Q132 2 140 7V16Z' fill='%231e3b2e'/%3E%3Ccircle cx='20' cy='5' r='2.2' fill='%23e8c47a'/%3E%3Ccircle cx='70' cy='5' r='2.2' fill='%23f0d9a8'/%3E%3Ccircle cx='120' cy='5' r='2.2' fill='%23e8c47a'/%3E%3Ccircle cx='40' cy='7.5' r='1.7' fill='%23a33a1a'/%3E%3Ccircle cx='95' cy='7.5' r='1.7' fill='%23a33a1a'/%3E%3Ccircle cx='133' cy='8' r='1.5' fill='%239a2c12'/%3E%3Ccircle cx='12' cy='9' r='1.5' fill='%239a2c12'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-size: 140px 16px;
+    border-bottom: 1px solid rgba(232, 196, 122, 0.35);
+    pointer-events: none;
+    z-index: 9998;
+}
+
+/* Neve leggera: canvas creato da natale.js, mai interattivo. */
+html.natale #natale-neve {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9997;
+    opacity: 0.75;
+}
+
+/* ---------- la scena (decorazioni ai margini) ---------- */
+html.natale .natale-scena {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 9996;
+}
+
+html.natale .ns-paesaggio {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 118px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120V76Q130 34 280 62Q420 24 560 58Q710 28 850 60Q990 30 1120 56Q1170 42 1200 52V120Z' fill='%2316241e'/%3E%3Cpath d='M0 120V94Q150 60 320 86Q480 54 640 84Q800 56 960 86Q1090 64 1200 80V120Z' fill='%23dfe7e2' fill-opacity='.82'/%3E%3Cg fill='%2312241c'%3E%3Cpath d='M150 80l12 20h-24zM150 68l9 15h-18z'/%3E%3Cpath d='M300 74l14 22h-28zM300 60l10 17h-20z'/%3E%3Cpath d='M720 78l13 21h-26zM720 64l9 16h-18z'/%3E%3Cpath d='M1010 80l12 20h-24zM1010 68l9 15h-18z'/%3E%3C/g%3E%3Cg%3E%3Crect x='420' y='78' width='26' height='18' fill='%232b3a32'/%3E%3Cpath d='M415 80l18-13 18 13z' fill='%23e8e4da'/%3E%3Crect x='430' y='86' width='5' height='6' fill='%23e8c47a'/%3E%3Crect x='880' y='82' width='22' height='15' fill='%232b3a32'/%3E%3Cpath d='M876 84l15-11 15 11z' fill='%23e8e4da'/%3E%3Crect x='888' y='88' width='4' height='5' fill='%23e8c47a'/%3E%3C/g%3E%3C/svg%3E") bottom / 100% 100% no-repeat;
+    opacity: 0.95;
+}
+
+html.natale .ns-abete {
+    position: absolute;
+    bottom: 0;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
+}
+
+html.natale .ns-abete-sx {
+    left: 1vw;
+    width: 118px;
+    opacity: 0.82;
+}
+
+html.natale .ns-abete-dx {
+    right: 2vw;
+    width: 148px;
+    opacity: 0.9;
+}
+
+html.natale .ns-abete-mini {
+    left: 10vw;
+    width: 68px;
+    opacity: 0.55;
+}
+
+html.natale .ns-stella-natale {
+    position: absolute;
+    left: 2.2vw;
+    bottom: 132px;
+    width: 58px;
+    opacity: 0.92;
+    transform: rotate(-10deg);
+    filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.35));
+}
+
+html.natale .ns-regali {
+    position: absolute;
+    right: 3vw;
+    bottom: 0;
+    width: 118px;
+    opacity: 0.95;
+    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.4));
+}
+
+html.natale .ns-soldatino {
+    position: absolute;
+    bottom: 0;
+    width: 38px;
+    opacity: 0.9;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
+}
+
+html.natale .ns-soldatino-sx {
+    left: 22vw;
+}
+
+html.natale .ns-soldatino-dx {
+    right: 17vw;
+}
+
+html.natale .ns-fantasma {
+    position: absolute;
+    left: 5vw;
+    top: 16%;
+    width: 50px;
+    opacity: 0;
+    animation: natale-fantasma 26s ease-in-out infinite;
+}
+
+html.natale .ns-treno {
+    position: absolute;
+    bottom: 26px;
+    left: 0;
+    width: 236px;
+    animation: natale-treno 58s linear infinite;
+}
+
+@keyframes natale-treno {
+    0% { transform: translateX(-280px); }
+    100% { transform: translateX(calc(100vw + 280px)); }
+}
+
+@keyframes natale-fantasma {
+    0%, 68%, 100% { opacity: 0; transform: translateY(10px); }
+    74% { opacity: 0.7; transform: translateY(0); }
+    86% { opacity: 0.7; transform: translateY(-14px) translateX(8px); }
+    93% { opacity: 0; transform: translateY(-22px) translateX(12px); }
+}
+
+/* ---------- banner di auguri ---------- */
+html.natale .natale-banner {
+    position: fixed;
+    left: 50%;
+    bottom: 18px;
+    transform: translateX(-50%);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: min(92vw, 620px);
+    padding: 12px 14px;
+    background: rgba(19, 21, 24, 0.95);
+    border: 1px solid var(--natale-oro-soft);
+    border-radius: 10px;
+    box-shadow:
+        0 10px 34px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    color: #ece7df;
+    font: 500 14px/1.35 Inter, system-ui, -apple-system, sans-serif;
+}
+
+html.natale .natale-banner > svg {
+    flex: none;
+    width: 26px;
+    height: 30px;
+    color: var(--natale-oro);
+}
+
+html.natale .natale-banner-testo {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+html.natale .natale-banner-titolo {
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+html.natale .natale-banner-altre {
+    font-size: 11px;
+    font-weight: 400;
+    color: #9ba1a6;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+html.natale .natale-banner-link {
+    flex: none;
+    color: var(--natale-oro);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13px;
+    white-space: nowrap;
+    padding: 6px 10px;
+    border: 1px solid var(--natale-oro-soft);
+    border-radius: 7px;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+html.natale .natale-banner-link:hover,
+html.natale .natale-banner-link:focus-visible {
+    background: rgba(232, 196, 122, 0.12);
+    color: var(--natale-oro-chiaro);
+    outline: none;
+}
+
+html.natale .natale-banner-musica,
+html.natale .natale-banner-chiudi {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 7px;
+    color: #9ba1a6;
+    cursor: pointer;
+    transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+html.natale .natale-banner-musica svg {
+    width: 16px;
+    height: 16px;
+}
+
+html.natale .natale-banner-musica {
+    margin-left: 2px;
+    font: 400 15px/1 Inter, system-ui, sans-serif;
+}
+
+html.natale .natale-banner-chiudi {
+    font: 400 16px/1 Inter, system-ui, sans-serif;
+}
+
+html.natale .natale-banner-musica:hover,
+html.natale .natale-banner-musica:focus-visible,
+html.natale .natale-banner-chiudi:hover,
+html.natale .natale-banner-chiudi:focus-visible {
+    color: var(--natale-oro-chiaro);
+    border-color: var(--natale-oro-soft);
+    background: rgba(232, 196, 122, 0.08);
+    outline: none;
+}
+
+html.natale .natale-banner-musica:focus-visible,
+html.natale .natale-banner-chiudi:focus-visible {
+    box-shadow: 0 0 0 2px rgba(232, 196, 122, 0.35);
+}
+
+html.natale .natale-banner-musica.on {
+    color: var(--natale-oro-chiaro);
+    border-color: var(--natale-oro-soft);
+    background: rgba(232, 196, 122, 0.14);
+}
+
+/* Stella dopo il titolo delle hero (dove esiste). */
+html.natale .hero h1::after,
+html.natale .page-hero h1::after {
+    content: "";
+    display: block;
+    width: 74px;
+    height: 10px;
+    margin-top: 14px;
+    background: no-repeat center / contain
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 74 10'%3E%3Cpath d='M0 5h29' stroke='%23e8c47a' stroke-opacity='.45'/%3E%3Cpath d='M45 5h29' stroke='%23e8c47a' stroke-opacity='.45'/%3E%3Cpath d='M37 1l1.6 3.4L42 5l-3.4 1.6L37 9l-1.6-3.4L32 5l3.4-.6z' fill='%23e8c47a'/%3E%3C/svg%3E");
+    opacity: 0.9;
+}
+
+/* ---------- mobile: scena ridotta, mai sopra i contenuti ---------- */
+@media (max-width: 640px) {
+    html.natale .natale-banner {
+        bottom: 10px;
+        gap: 8px;
+        padding: 10px 12px;
+        max-width: calc(100vw - 20px);
+        font-size: 13px;
+        flex-wrap: wrap;
+    }
+
+    html.natale .natale-banner-link {
+        order: 4;
+        flex: 1 1 100%;
+        text-align: center;
+    }
+
+    html.natale .natale-banner-chiudi {
+        order: 3;
+        margin-left: auto;
+    }
+
+    html.natale .natale-banner-altre {
+        white-space: normal;
+    }
+
+    html.natale .ns-abete-sx {
+        width: 66px;
+        opacity: 0.5;
+    }
+
+    html.natale .ns-abete-dx {
+        width: 78px;
+        opacity: 0.55;
+    }
+
+    html.natale .ns-abete-mini,
+    html.natale .ns-soldatino,
+    html.natale .ns-stella-natale {
+        display: none;
+    }
+
+    html.natale .ns-regali {
+        width: 76px;
+        opacity: 0.7;
+    }
+
+    html.natale .ns-treno {
+        width: 168px;
+    }
+
+    html.natale .ns-fantasma {
+        width: 40px;
+        left: 3vw;
+    }
+}
+
+/* ---------- preferenza: niente movimento, niente neve ---------- */
+@media (prefers-reduced-motion: reduce) {
+    html.natale #natale-neve {
+        display: none;
+    }
+
+    html.natale .ns-treno,
+    html.natale .ns-fantasma {
+        animation: none;
+    }
+
+    html.natale .ns-fantasma {
+        opacity: 0.35;
+    }
+
+    html.natale .natale-banner-musica,
+    html.natale .natale-banner-chiudi {
+        transition: none;
+    }
+}
