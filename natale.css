@@ -64,6 +64,16 @@ html.natale .natale-scena {
     z-index: 9996;
 }
 
+html.natale .ns-paesaggio {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 118px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120V76Q130 34 280 62Q420 24 560 58Q710 28 850 60Q990 30 1120 56Q1170 42 1200 52V120Z' fill='%2316241e'/%3E%3Cpath d='M0 120V94Q150 60 320 86Q480 54 640 84Q800 56 960 86Q1090 64 1200 80V120Z' fill='%23dfe7e2' fill-opacity='.82'/%3E%3Cg fill='%2312241c'%3E%3Cpath d='M150 80l12 20h-24zM150 68l9 15h-18z'/%3E%3Cpath d='M300 74l14 22h-28zM300 60l10 17h-20z'/%3E%3Cpath d='M720 78l13 21h-26zM720 64l9 16h-18z'/%3E%3Cpath d='M1010 80l12 20h-24zM1010 68l9 15h-18z'/%3E%3C/g%3E%3Cg%3E%3Crect x='420' y='78' width='26' height='18' fill='%232b3a32'/%3E%3Cpath d='M415 80l18-13 18 13z' fill='%23e8e4da'/%3E%3Crect x='430' y='86' width='5' height='6' fill='%23e8c47a'/%3E%3Crect x='880' y='82' width='22' height='15' fill='%232b3a32'/%3E%3Cpath d='M876 84l15-11 15 11z' fill='%23e8e4da'/%3E%3Crect x='888' y='88' width='4' height='5' fill='%23e8c47a'/%3E%3C/g%3E%3C/svg%3E") bottom / 100% 100% no-repeat;
+    opacity: 0.95;
+}
+
 html.natale .ns-abete {
     position: absolute;
     bottom: 0;
@@ -134,7 +144,7 @@ html.natale .ns-fantasma {
 
 html.natale .ns-treno {
     position: absolute;
-    bottom: 0;
+    bottom: 26px;
     left: 0;
     width: 236px;
     animation: natale-treno 58s linear infinite;
@@ -202,6 +212,26 @@ html.natale .natale-banner-altre {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+}
+
+html.natale .natale-banner-link {
+    flex: none;
+    color: var(--natale-oro);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13px;
+    white-space: nowrap;
+    padding: 6px 10px;
+    border: 1px solid var(--natale-oro-soft);
+    border-radius: 7px;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+html.natale .natale-banner-link:hover,
+html.natale .natale-banner-link:focus-visible {
+    background: rgba(232, 196, 122, 0.12);
+    color: var(--natale-oro-chiaro);
+    outline: none;
 }
 
 html.natale .natale-banner-musica,
@@ -275,6 +305,18 @@ html.natale .page-hero h1::after {
         padding: 10px 12px;
         max-width: calc(100vw - 20px);
         font-size: 13px;
+        flex-wrap: wrap;
+    }
+
+    html.natale .natale-banner-link {
+        order: 4;
+        flex: 1 1 100%;
+        text-align: center;
+    }
+
+    html.natale .natale-banner-chiudi {
+        order: 3;
+        margin-left: auto;
     }
 
     html.natale .natale-banner-altre {

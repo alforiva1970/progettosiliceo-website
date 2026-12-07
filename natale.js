@@ -126,6 +126,7 @@
     scena.className = 'natale-scena';
     scena.setAttribute('aria-hidden', 'true');
     scena.innerHTML =
+        '<div class="ns-paesaggio"></div>' +
         '<div class="ns-abete ns-abete-sx">' + ABETE + '</div>' +
         '<div class="ns-abete ns-abete-dx">' + ABETE + '</div>' +
         '<div class="ns-abete ns-abete-mini">' + ABETE + '</div>' +
@@ -223,7 +224,7 @@
         } catch (e) { /* audio non disponibile: il tema resta visivo */ }
     }
 
-    if (!chiuso) {
+    if (!chiuso && !/natale\.html$/.test(window.location.pathname)) {
         var banner = document.createElement('div');
         banner.className = 'natale-banner';
         banner.setAttribute('role', 'status');
@@ -238,6 +239,7 @@
             '<span class="natale-banner-titolo">Buone Feste dal Progetto Siliceo</span>' +
             '<span class="natale-banner-altre">Buon Natale · Hanukkah sameach · Kwanzaa · Buon Solstizio</span>' +
             '</div>' +
+            '<a class="natale-banner-link" href="natale.html">Natale 2026 →</a>' +
             '<button class="natale-banner-musica" type="button" aria-pressed="false" aria-label="Accendi la musica natalizia">' +
             '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
             '<path d="M9 18V6l10-2v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' +
