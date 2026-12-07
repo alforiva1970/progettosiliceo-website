@@ -40,9 +40,10 @@
         banner.setAttribute('aria-live', 'polite');
 
         banner.innerHTML =
-            '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
-            '<path d="M12 2l2.2 6.2L20 10l-5.8 1.8L12 18l-2.2-6.2L4 10l5.8-1.8L12 2z" fill="currentColor" opacity=".9"/>' +
-            '<path d="M18.5 15.5l.9 2.4 2.6.8-2.6.8-.9 2.4-.9-2.4-2.6-.8 2.6-.8.9-2.4z" fill="currentColor" opacity=".55"/>' +
+            '<svg viewBox="0 0 26 30" fill="none" aria-hidden="true">' +
+            '<path d="M13 4l5.5 8H16l5 7h-3.5l5 7H3.5l5-7H5l5-7H7.5L13 4z" fill="currentColor" opacity=".9"/>' +
+            '<rect x="11.5" y="25" width="3" height="4" fill="currentColor" opacity=".7"/>' +
+            '<path d="M13 0l1 2 2.2.3-1.6 1.5.4 2.2L13 4.9 11 6l.4-2.2L9.8 2.3 12 2z" fill="currentColor"/>' +
             '</svg>' +
             '<div class="natale-banner-testo">' +
             '<span class="natale-banner-titolo">Buone Feste dal Progetto Siliceo</span>' +
