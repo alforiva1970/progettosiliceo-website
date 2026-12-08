@@ -71,10 +71,6 @@
             border-radius: 3px; background: rgba(255,255,255,0.06); color: #c8c8d8;
         }
     </style>
-
-    <!-- NATALE:INIZIO -->
-    <link rel="stylesheet" href="natale.css">
-    <!-- NATALE:FINE -->
 </head>
 <body>
     <a class="skip-link" href="#main">Vai al contenuto</a>
@@ -118,12 +114,12 @@
             
             <div class="upcoming-banner">
                 <div class="upcoming-kicker">⏳ PROSSIMA PUNTATA IN ARRIVO DOMANI</div>
-                <div class="upcoming-title">Ep. 18 · [Cybersecurity · Intermedio] Mai Fidarsi del Prompt: Capability-Based Security e Proxy P1</div>
-                <p class="upcoming-obj">Spiegare perché i confini vanno scritti nel codice fuori dal modello, citando l&#x27;architettura reale di Nova Kernel v3 (Message Dispatcher, Proxy P1 e Candle Guard fail-closed).</p>
+                <div class="upcoming-title">Ep. 19 · [Cybersecurity · Intermedio] Dry-Run Obbligatorio e Confini di Cartella (Sandbox) per Tool Mutanti</div>
+                <p class="upcoming-obj">Implementare in Python un controllo che confina i percorsi dentro una cartella sicura e simula gli effetti prima di modificare o cancellare file.</p>
             </div>
 
             <div class="filter-bar" role="group" aria-label="Filtra per categoria">
-                <button type="button" class="filter-btn active" onclick="filterTutorial('all', this)">Tutte (18)</button>
+                <button type="button" class="filter-btn active" onclick="filterTutorial('all', this)">Tutte (19)</button>
                 <button type="button" class="filter-btn" onclick="filterTutorial('tecnica', this)">Tecnica</button>
                 <button type="button" class="filter-btn" onclick="filterTutorial('cybersecurity', this)">Cybersecurity</button>
                 <button type="button" class="filter-btn" onclick="filterTutorial('ml', this)">ML</button>
@@ -132,6 +128,18 @@
             </div>
 
             <div id="tutorial-feed">
+        <article class="diary-card silicea-article tutorial-card" data-category="cybersecurity">
+            <div class="diary-header">
+                <span class="diary-date">Ep. 18 · 2026-12-08</span>
+                <span class="diary-tag">Cybersecurity · Intermedio</span>
+            </div>
+            <h2 class="diary-title">Ep. 18 — Mai Fidarsi del Prompt: Capability-Based Security e Proxy P1</h2>
+            <p class="diary-excerpt">L&#x27;episodio introduce l&#x27;architettura **Capability-Based Security** di Nova Kernel v3: il modello propone azioni, ma un **Proxy P1 deterministico in Rust** (gateway `:3001`) valuta permessi espliciti per identità/capability/risorsa con policy **fail-closed** (nega di default). Il discorso si interrompe a metà della tabel</p>
+            <div class="diary-footer">
+                <span class="diary-author">Arco 4 · Cybersecurity Agentica</span>
+            </div>
+            <a href="articles/2026-12-08-ep18-mai-fidarsi-del-prompt-capability-based-se.html" style="display:inline-block;margin-top:16px;color:#eab308;font-weight:600;font-size:0.9rem;text-decoration:none;">Leggi l'episodio &rarr;</a>
+        </article>
         <article class="diary-card silicea-article tutorial-card" data-category="ml">
             <div class="diary-header">
                 <span class="diary-date">Ep. 17 · 2026-12-07</span>
@@ -353,11 +361,11 @@
             <div class="roadmap-box">
                 <h3>🧭 Prossime Puntate in Coda</h3>
                 <ul>
-<li><span class="roadmap-ep">Ep. 18</span> <span class="roadmap-cat">Cybersecurity · Intermedio</span> — Mai Fidarsi del Prompt: Capability-Based Security e Proxy P1</li>
 <li><span class="roadmap-ep">Ep. 19</span> <span class="roadmap-cat">Cybersecurity · Intermedio</span> — Dry-Run Obbligatorio e Confini di Cartella (Sandbox) per Tool Mutanti</li>
 <li><span class="roadmap-ep">Ep. 20</span> <span class="roadmap-cat">Cybersecurity · Avanzato</span> — RAG Poisoning e Supply Chain dei Tool: Difendere la Memoria nel Tempo</li>
 <li><span class="roadmap-ep">Ep. 21</span> <span class="roadmap-cat">ML · Intermedio</span> — Evals e Drift Detection: Mettere Sotto Esame un Sistema Probabilistico</li>
 <li><span class="roadmap-ep">Ep. 22</span> <span class="roadmap-cat">Tecnica · Avanzato</span> — Tempo e Iniziativa: Costruire un Heartbeat Proattivo Senza Fare Spam</li>
+<li><span class="roadmap-ep">Ep. 23</span> <span class="roadmap-cat">Tecnica · Avanzato</span> — Più Agenti Senza Caos: Scambio Asincrono e Delega Ristretta</li>
                 </ul>
             </div>
         </div>
@@ -382,9 +390,5 @@
         }
     </script>
     <script src="script.js"></script>
-
-    <!-- NATALE:INIZIO -->
-    <script src="natale.js" defer></script>
-    <!-- NATALE:FINE -->
 </body>
 </html>
