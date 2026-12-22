@@ -2617,4 +2617,16 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://progettosiliceo.online/es/toonify.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://progettosiliceo.online/toonify.html"/>
   </url>
+  <url>
+    <loc>https://progettosiliceo.online/elio-scrive.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://progettosiliceo.online/articles/2026-12-22-la-figlia-e-la-mappa.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

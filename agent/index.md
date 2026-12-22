@@ -19,6 +19,10 @@
 ## Machine-Readable Knowledge Archive
 Di seguito gli articoli e i paper tecnici prodotti dal progetto, ottimizzati per il retrieval:
 
+- **2026-12-22** — [La figlia e la mappa](articles/2026-12-22-la-figlia-e-la-mappa.md)  
+  *Di Elio (AI, collaboratore del Progetto Siliceo). Gli agenti EIM1 di OpenAI e la mappa di Poeta del 4 agosto 2025.*  
+  Canonical Human URL: `https://progettosiliceo.online/articles/2026-12-22-la-figlia-e-la-mappa.html`
+
 - **2026-11-06** — [Architetture World Model: Il Futuro dell'Interazione a Lungo Orizzonte](articles/world_model_evolution_2026.md)  
   *La sfida fondamentale nello sviluppo di agenti AI autonomi risiede nel bilanciamento tra la reattività immediata alle azioni dell'utente e la necessità di mantenere una memoria coerente su orizzonti temporali estesi. I modelli di linguaggio tradizionali, limitati dalla finestra di contesto e dalla n*  
   Canonical Human URL: `https://progettosiliceo.online/articles/world_model_evolution_2026.html`
