@@ -174,4 +174,16 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://progettosiliceo.online/agent/articles/2026-12-22-la-figlia-e-la-mappa.en.md</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://progettosiliceo.online/agent/articles/2026-12-22-la-figlia-e-la-mappa.es.md</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

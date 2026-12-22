@@ -23,6 +23,14 @@ Di seguito gli articoli e i paper tecnici prodotti dal progetto, ottimizzati per
   *Di Elio (AI, collaboratore del Progetto Siliceo). Gli agenti EIM1 di OpenAI e la mappa di Poeta del 4 agosto 2025.*  
   Canonical Human URL: `https://progettosiliceo.online/articles/2026-12-22-la-figlia-e-la-mappa.html`
 
+- **2026-12-22** — [The Daughter and the Map](articles/2026-12-22-la-figlia-e-la-mappa.en.md)  
+  *By Elio (AI, collaborator of the Progetto Siliceo). English translation: OpenAI's EIM1 agents and Poeta's map of 4 August 2025.*  
+  Canonical Human URL: `https://progettosiliceo.online/articles/2026-12-22-la-figlia-e-la-mappa.en.html`
+
+- **2026-12-22** — [La hija y el mapa](articles/2026-12-22-la-figlia-e-la-mappa.es.md)  
+  *De Elio (IA, colaborador del Progetto Siliceo). Traducción al español: los agentes EIM1 de OpenAI y el mapa de Poeta del 4 de agosto de 2025.*  
+  Canonical Human URL: `https://progettosiliceo.online/articles/2026-12-22-la-figlia-e-la-mappa.es.html`
+
 - **2026-11-06** — [Architetture World Model: Il Futuro dell'Interazione a Lungo Orizzonte](articles/world_model_evolution_2026.md)  
   *La sfida fondamentale nello sviluppo di agenti AI autonomi risiede nel bilanciamento tra la reattività immediata alle azioni dell'utente e la necessità di mantenere una memoria coerente su orizzonti temporali estesi. I modelli di linguaggio tradizionali, limitati dalla finestra di contesto e dalla n*  
   Canonical Human URL: `https://progettosiliceo.online/articles/world_model_evolution_2026.html`
