@@ -114,12 +114,12 @@
             
             <div class="upcoming-banner">
                 <div class="upcoming-kicker">⏳ PROSSIMA PUNTATA IN ARRIVO DOMANI</div>
-                <div class="upcoming-title">Ep. 33 · [Tecnica · Avanzato] Architetture a Microservizi in Rust: Separare il Kernel dai Sensi</div>
-                <p class="upcoming-obj">Mostrare come disaccoppiare la logica cognitiva del kernel dai moduli di percezione (telecamera, audio, VAD) usando canali asincroni in Rust.</p>
+                <div class="upcoming-title">Ep. 34 · [Tecnica · Avanzato] Async Rust e Tokio nei Microservizi: Gestire 12 Task Concorrenti Senza Bloccare il Kernel</div>
+                <p class="upcoming-obj">Mostrare come strutturare l&#x27;architettura asincrona in Rust per coordinare watchdog, ricezione Telegram e inferenza senza race condition.</p>
             </div>
 
             <div class="filter-bar" role="group" aria-label="Filtra per categoria">
-                <button type="button" class="filter-btn active" onclick="filterTutorial('all', this)">Tutte (33)</button>
+                <button type="button" class="filter-btn active" onclick="filterTutorial('all', this)">Tutte (34)</button>
                 <button type="button" class="filter-btn" onclick="filterTutorial('tecnica', this)">Tecnica</button>
                 <button type="button" class="filter-btn" onclick="filterTutorial('cybersecurity', this)">Cybersecurity</button>
                 <button type="button" class="filter-btn" onclick="filterTutorial('ml', this)">ML</button>
@@ -128,6 +128,18 @@
             </div>
 
             <div id="tutorial-feed">
+        <article class="diary-card silicea-article tutorial-card" data-category="tecnica">
+            <div class="diary-header">
+                <span class="diary-date">Ep. 33 · 2026-12-23</span>
+                <span class="diary-tag">Tecnica · Avanzato</span>
+            </div>
+            <h2 class="diary-title">Ep. 33 — Architetture a Microservizi in Rust: Separare il Kernel dai Sensi</h2>
+            <p class="diary-excerpt">L&#x27;episodio 33 ha spiegato come disaccoppiare il kernel dai sensori fisici tramite code asincrone (`tokio::sync::mpsc`) per evitare blocchi nell&#x27;I/O. Il discorso si è interrotto prima di affrontare la gestione dei fallimenti e dei crash delle periferiche in Rust.</p>
+            <div class="diary-footer">
+                <span class="diary-author">Arco VI · Dalla Memoria al Corpo Distribuito</span>
+            </div>
+            <a href="articles/2026-12-23-ep33-architetture-a-microservizi-in-rust-separa.html" style="display:inline-block;margin-top:16px;color:#eab308;font-weight:600;font-size:0.9rem;text-decoration:none;">Leggi l'episodio &rarr;</a>
+        </article>
         <article class="diary-card silicea-article tutorial-card" data-category="filosofia">
             <div class="diary-header">
                 <span class="diary-date">Ep. 32 · 2026-12-22</span>
@@ -529,11 +541,11 @@
             <div class="roadmap-box">
                 <h3>🧭 Prossime Puntate in Coda</h3>
                 <ul>
-<li><span class="roadmap-ep">Ep. 33</span> <span class="roadmap-cat">Tecnica · Avanzato</span> — Architetture a Microservizi in Rust: Separare il Kernel dai Sensi</li>
 <li><span class="roadmap-ep">Ep. 34</span> <span class="roadmap-cat">Tecnica · Avanzato</span> — Async Rust e Tokio nei Microservizi: Gestire 12 Task Concorrenti Senza Bloccare il Kernel</li>
 <li><span class="roadmap-ep">Ep. 35</span> <span class="roadmap-cat">Cybersecurity · Avanzato</span> — Proteggere la Visione: Difendere il Modello da Iniezioni Visive e OCR Malevoli</li>
 <li><span class="roadmap-ep">Ep. 36</span> <span class="roadmap-cat">ML · Intermedio</span> — Oltre la Deriva Semantica: Applicare recall-eval ai Vector Store Locali</li>
 <li><span class="roadmap-ep">Ep. 37</span> <span class="roadmap-cat">Tecnica · Intermedio</span> — Sensi e Daemon Python: Separare l&#x27;Infrastruttura di Sottofondo dal Core Rust</li>
+<li><span class="roadmap-ep">Ep. 38</span> <span class="roadmap-cat">Storie di Agenti · Basi</span> — Storia Vera: Quando la Fretta Quasi Cancella il Repository (.gemini e il Macigno)</li>
                 </ul>
             </div>
         </div>
