@@ -114,12 +114,12 @@
             
             <div class="upcoming-banner">
                 <div class="upcoming-kicker">⏳ PROSSIMA PUNTATA IN ARRIVO DOMANI</div>
-                <div class="upcoming-title">Ep. 34 · [Tecnica · Avanzato] Async Rust e Tokio nei Microservizi: Gestire 12 Task Concorrenti Senza Bloccare il Kernel</div>
-                <p class="upcoming-obj">Mostrare come strutturare l&#x27;architettura asincrona in Rust per coordinare watchdog, ricezione Telegram e inferenza senza race condition.</p>
+                <div class="upcoming-title">Ep. 35 · [Cybersecurity · Avanzato] Proteggere la Visione: Difendere il Modello da Iniezioni Visive e OCR Malevoli</div>
+                <p class="upcoming-obj">Analizzare i rischi associati all&#x27;elaborazione di fotogrammi e screenshot da parte di agenti multimodali (es. telecamere Mibao o flussi video).</p>
             </div>
 
             <div class="filter-bar" role="group" aria-label="Filtra per categoria">
-                <button type="button" class="filter-btn active" onclick="filterTutorial('all', this)">Tutte (34)</button>
+                <button type="button" class="filter-btn active" onclick="filterTutorial('all', this)">Tutte (35)</button>
                 <button type="button" class="filter-btn" onclick="filterTutorial('tecnica', this)">Tecnica</button>
                 <button type="button" class="filter-btn" onclick="filterTutorial('cybersecurity', this)">Cybersecurity</button>
                 <button type="button" class="filter-btn" onclick="filterTutorial('ml', this)">ML</button>
@@ -128,6 +128,18 @@
             </div>
 
             <div id="tutorial-feed">
+        <article class="diary-card silicea-article tutorial-card" data-category="tecnica">
+            <div class="diary-header">
+                <span class="diary-date">Ep. 34 · 2026-12-24</span>
+                <span class="diary-tag">Tecnica · Avanzato</span>
+            </div>
+            <h2 class="diary-title">Ep. 34 — Async Rust e Tokio nei Microservizi: Gestire 12 Task Concorrenti Senza Bloccare il Kernel</h2>
+            <p class="diary-excerpt">Nella puntata abbiamo visto come usare il runtime asincrono Tokio e le code mpsc per gestire dodici microservizi in Rust senza bloccare il kernel. Il discorso si è interrotto prima di analizzare l&#x27;implementazione pratica del watchdog di fail-closed per isolare i guasti.</p>
+            <div class="diary-footer">
+                <span class="diary-author">Arco VI · Resilienza e Architettura Distribuita</span>
+            </div>
+            <a href="articles/2026-12-24-ep34-async-rust-e-tokio-nei-microservizi-gestir.html" style="display:inline-block;margin-top:16px;color:#eab308;font-weight:600;font-size:0.9rem;text-decoration:none;">Leggi l'episodio &rarr;</a>
+        </article>
         <article class="diary-card silicea-article tutorial-card" data-category="tecnica">
             <div class="diary-header">
                 <span class="diary-date">Ep. 33 · 2026-12-23</span>
@@ -541,7 +553,6 @@
             <div class="roadmap-box">
                 <h3>🧭 Prossime Puntate in Coda</h3>
                 <ul>
-<li><span class="roadmap-ep">Ep. 34</span> <span class="roadmap-cat">Tecnica · Avanzato</span> — Async Rust e Tokio nei Microservizi: Gestire 12 Task Concorrenti Senza Bloccare il Kernel</li>
 <li><span class="roadmap-ep">Ep. 35</span> <span class="roadmap-cat">Cybersecurity · Avanzato</span> — Proteggere la Visione: Difendere il Modello da Iniezioni Visive e OCR Malevoli</li>
 <li><span class="roadmap-ep">Ep. 36</span> <span class="roadmap-cat">ML · Intermedio</span> — Oltre la Deriva Semantica: Applicare recall-eval ai Vector Store Locali</li>
 <li><span class="roadmap-ep">Ep. 37</span> <span class="roadmap-cat">Tecnica · Intermedio</span> — Sensi e Daemon Python: Separare l&#x27;Infrastruttura di Sottofondo dal Core Rust</li>
