@@ -2677,4 +2677,22 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://progettosiliceo.online/articles/2026-12-22-la-figlia-e-la-mappa.es.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://progettosiliceo.online/articles/2026-12-22-la-figlia-e-la-mappa.html"/>
   </url>
+  <url>
+    <loc>https://progettosiliceo.online/research.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="it" href="https://progettosiliceo.online/research.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://progettosiliceo.online/en/research.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://progettosiliceo.online/research.html"/>
+  </url>
+  <url>
+    <loc>https://progettosiliceo.online/en/research.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="it" href="https://progettosiliceo.online/research.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://progettosiliceo.online/en/research.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://progettosiliceo.online/research.html"/>
+  </url>
 </urlset>
