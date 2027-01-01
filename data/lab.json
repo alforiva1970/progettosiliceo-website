@@ -1,0 +1,102 @@
+{
+  "updated": "2027-01-01",
+  "updated_label": "Last updated: 1 January 2027",
+  "title": "The Siliceo Lab — what we test, what we found",
+  "lead": "Progetto Siliceo keeps a small, independent testing bench. We take a claim — a new idea, a library, a language — turn it into one question, and answer it with a measurement. Every experiment has an ID, a sheet, a test and a verdict. The production systems are never touched: the test runs in an isolated copy. Negative results stay on this page: they are the reason the bench exists.",
+  "rules": [
+    "One experiment = one question with one measurable answer.",
+    "The production is never touched: a throw-away copy, an alternative port, a clone in /tmp.",
+    "A verdict in three words: WORKS · DOES NOT WORK · INCONCLUSIVE. A no counts as much as a yes.",
+    "Every number carries the machine, the version and the log that produced it."
+  ],
+  "now": [
+    {
+      "line": "Blood — the systems language from the makers of OpenCode",
+      "state": "open",
+      "text": "Blood is an open-source systems language released on 22 December 2026 by Anomaly, the makers of OpenCode: ownership without a garbage collector, typed effects (needs / fails), tests that swap services for fakes. We are studying it as something that could make a rule of ours — “the proxy is the only gateway” — into a type of function.",
+      "next": "fails as a signature; a piece of our own (the TOON format) in Blood; the declared benchmarks on our own corpus.",
+      "done": "1 of the series on the bench: C-20270101-01 below — WORKS."
+    }
+  ],
+  "experiments": [
+    {
+      "id": "C-20270101-01",
+      "date": "2027-01-01",
+      "title": "Blood: P1 as a type (needs / provide)",
+      "question": "Can “no access without declaration” be a compiler gate — and can a test swap the service for a fake without touching anything real?",
+      "verdict": "works",
+      "numbers": [
+        "Without `needs` → rejected: `service_wiring`, 1 definition refused",
+        "Test without `provide` → rejected: `service_wiring` at the call",
+        "With `provide { Memoria.Finta }` → 1/1 passed; native test 1.9 s, `blood run` 0.37 s",
+        "Host effects (`std.sys.Fs` + `MemFs`) → 1/1 passed in 0.6 s on the lab server (clang 19.1.7)"
+      ],
+      "note": "Verified in the VM engine and natively on serverdomestico. Blood is pre-alpha: v0.0.30."
+    },
+    {
+      "id": "C-20261224-01",
+      "date": "2026-12-24",
+      "title": "GGUF chat templates vs prompt injection",
+      "question": "Can a GGUF chat template hide a system message that commands the agent? Scan our models before loading them.",
+      "verdict": "works",
+      "partial": true,
+      "numbers": [
+        "Positive control (synthetic malicious template) → flagged",
+        "81 .gguf found · 13 git-lfs pointers · 68 real models · 40 with chat_template · 17 distinct templates",
+        "6 templates with flag words → checked by hand, all benign",
+        "Upstream hash comparison → not done: inconclusive"
+      ],
+      "note": "The scanner works; the comparison against the upstream hash is still inconclusive (no official source)."
+    },
+    {
+      "id": "C-20261222-01",
+      "date": "2026-12-23",
+      "title": "Tree verification for speculative decoding (DFlash2-style)",
+      "question": "Does a 2-branch tree verify more tokens per pass than a linear chain at the same number of nodes?",
+      "verdict": "inconclusive",
+      "numbers": [
+        "Model side (24 real p, q pairs): 8 nodes — tree ×1.31 vs chain; 12 nodes — ×1.46; 4 nodes — parity",
+        "Token/s: not measurable today — the engine cannot verify a tree in one pass (no ancestor mask, one recurrent state per sequence)"
+      ],
+      "note": "Not a no: the expected gain is there (up to +46% accepted tokens at equal nodes), but the engine piece that turns it into token/s does not exist yet."
+    },
+    {
+      "id": "C-20261221-01",
+      "date": "2026-12-23",
+      "title": "QuotaAccept: multi-candidate verification for speculative decoding",
+      "question": "A paper claims +6.2–13.8% accepted tokens per round. Does it hold on our own models?",
+      "verdict": "no",
+      "numbers": [
+        "QA ≥ RRS on 24/24 positions",
+        "Mean gain +1.3% (b=2) / +2.4% (b=4) — against +6.2–13.8% declared",
+        "Target distribution intact: TV 0.0028 · empirical accept 0.4703 vs predicted 0.4711",
+        "Token/s: not measurable (needs multi-candidate verification in one pass)"
+      ],
+      "note": "The rule is exact; the gain is small on our pair (Qwen4 35B IQ2 + 0.8B draft). Not adopted."
+    },
+    {
+      "id": "C-20261218-01",
+      "date": "2026-12-18",
+      "title": "Skydive / Freefall: a voice + screen agent with our own model",
+      "question": "Can an open-source “you speak and the computer does it” agent run with the models and the rules we already have?",
+      "verdict": "no",
+      "numbers": [
+        "Freefall 0.3.0 (MIT) headless, fake model → PASS: 5 commands ok, rc=0",
+        "Planner with our Qwen3.5-4B → FAIL: HTTP 500, “image input is not supported” (no mmproj on the node)",
+        "Linux client in Rust (preview)"
+      ],
+      "note": "Not adopted today; ideas worth keeping: safety gate, instant commands, MCP."
+    }
+  ],
+  "totals": {
+    "experiments": 5,
+    "works": 2,
+    "partial": 1,
+    "does_not_work": 2,
+    "inconclusive": 1
+  },
+  "links": [
+    { "label": "Independent testing (the service)", "href": "independent-testing.html" },
+    { "label": "Research", "href": "research.html" }
+  ]
+}

@@ -47,7 +47,7 @@ def urls():
     today = datetime.date.today().isoformat()
     rows = []
     for root, dirs, files in os.walk(SITE):
-        dirs[:] = [d for d in dirs if d not in (".git", "node_modules", "fonts", "images", "arcade-src", "tools")]
+        dirs[:] = [d for d in dirs if d not in (".git", ".claude", "node_modules", "fonts", "images", "arcade-src", "tools")]
         for fn in files:
             if not fn.endswith(".html"):
                 continue
